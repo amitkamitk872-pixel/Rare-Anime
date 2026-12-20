@@ -1,1 +1,1952 @@
-"hello world"
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RareAnime India — Hindi Dub Only Anime Hub</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Russo One (Logo), Inter (UI), Noto Sans Devanagari (Hindi) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@500;600;700;800&family=Russo+One&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'Noto Sans Devanagari', 'sans-serif'],
+            display: ['Russo One', 'Inter', 'sans-serif'],
+            hindi: ['Noto Sans Devanagari', 'sans-serif'],
+          },
+          colors: {
+            obsidian: '#09090b',
+            slateSurface: '#0f172a',
+            slateBorder: '#1e293b',
+            saffron: '#f97316',
+            crimson: '#e11d48',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      background-color: #09090b;
+      color: #f1f5f9;
+      font-family: 'Inter', 'Noto Sans Devanagari', sans-serif;
+      overflow-x: hidden;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    ::-webkit-scrollbar { width: 7px; height: 7px; }
+    ::-webkit-scrollbar-track { background: #09090b; }
+    ::-webkit-scrollbar-thumb { background: #1e293b; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #f97316; }
+
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    .glass-nav {
+      background: rgba(9, 9, 11, 0.85);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid #1e293b;
+    }
+
+    .logo-gradient {
+      background: linear-gradient(90deg, #fb923c 0%, #f97316 45%, #e11d48 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .anime-card {
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+    .anime-card:hover {
+      transform: translateY(-5px);
+      border-color: rgba(249, 115, 22, 0.55);
+      box-shadow: 0 18px 36px -14px rgba(249, 115, 22, 0.28);
+    }
+
+    .hero-fade { animation: heroFade 0.55s ease; }
+    @keyframes heroFade {
+      from { opacity: 0.35; transform: scale(1.015); }
+      to { opacity: 1; transform: scale(1); }
+    }
+  </style>
+</head>
+<body class="min-h-screen antialiased selection:bg-orange-500 selection:text-white pb-16">
+
+  <!-- Hidden file input for Backup / Sync JSON import -->
+  <input id="importJsonInput" type="file" accept=".json,application/json" class="hidden" onchange="handleImportJSON(event)" />
+
+  <!-- ==================== STICKY GLASSMORPHISM TOP NAVBAR ==================== -->
+  <header class="sticky top-0 z-40 glass-nav w-full">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-[72px] flex items-center justify-between gap-3">
+
+      <!-- Left: Logo + Main Links -->
+      <div class="flex items-center gap-5 lg:gap-8 min-w-0">
+        <a href="#home" onclick="event.preventDefault(); switchView('home');" class="flex items-center gap-2.5 focus:outline-none group shrink-0">
+          <div class="flex flex-col leading-none">
+            <span class="font-display text-xl sm:text-2xl tracking-wider logo-gradient">RAREANIME</span>
+            <span class="mt-0.5 inline-flex items-center gap-1.5 text-[10px] font-bold tracking-[0.18em] text-slate-300 uppercase">
+              <span>INDIA</span>
+              <span class="w-1 h-1 rounded-full bg-orange-500"></span>
+              <span class="font-hindi text-orange-400 tracking-normal">हिंदी डब</span>
+            </span>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation Links -->
+        <nav class="hidden md:flex items-center gap-1.5 text-sm font-semibold">
+          <button onclick="switchView('home')" data-nav="home" class="nav-link px-3.5 py-2 rounded-xl transition-all">Home</button>
+          <button onclick="switchView('schedule')" data-nav="schedule" class="nav-link px-3.5 py-2 rounded-xl transition-all">Schedule</button>
+          <button onclick="switchView('azlist')" data-nav="azlist" class="nav-link px-3.5 py-2 rounded-xl transition-all">A–Z List</button>
+          <button onclick="openFeedbackModal()" class="px-3.5 py-2 rounded-xl text-slate-300 hover:text-white hover:bg-white/5 transition-all">Feedback</button>
+        </nav>
+      </div>
+
+      <!-- Right: Clean Compact Actions -->
+      <div class="flex items-center gap-2">
+        <!-- Search bar (desktop) / icon (mobile) -->
+        <div class="hidden lg:flex items-center relative w-52 xl:w-60">
+          <svg class="w-4 h-4 text-slate-400 absolute left-3 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z" />
+          </svg>
+          <input id="globalSearchInput" type="text" placeholder="Search Hindi dub..." class="w-full bg-slateSurface/80 border border-slateBorder focus:border-orange-500 rounded-xl pl-9 pr-3 py-2 text-xs text-white placeholder-slate-400 outline-none transition-colors" />
+        </div>
+        <button onclick="jumpToSearch()" class="lg:hidden p-2 rounded-xl bg-slateSurface border border-slateBorder text-slate-300 hover:text-white hover:border-orange-500/60 transition-colors" aria-label="Search">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z"/></svg>
+        </button>
+
+        <!-- Admin Lock Button -->
+        <button id="adminLockBtn" onclick="openAdminAuthModal()" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-slateSurface hover:bg-slate-800 border border-slateBorder text-slate-300 text-xs font-semibold transition-colors" title="Admin Login">
+          <svg id="adminLockIcon" class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+          </svg>
+          <span id="adminLockLabel" class="hidden sm:inline">Admin</span>
+        </button>
+
+        <!-- + Add Anime (Admin / Local Mode only) -->
+        <button id="addAnimeNavBtn" onclick="openAdminModal()" class="admin-only inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-orange-500 hover:bg-orange-400 text-white text-xs font-bold shadow-lg shadow-orange-500/20 transition-all active:scale-95">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" /></svg>
+          <span class="hidden sm:inline">Add Anime</span>
+        </button>
+
+        <!-- Library Drawer Trigger -->
+        <button onclick="toggleLibraryDrawer(true)" class="relative inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-slateSurface hover:bg-slate-800 border border-slateBorder text-white text-xs font-semibold transition-colors" aria-label="My Anime Library">
+          <svg class="w-4 h-4 text-rose-500" fill="currentColor" viewBox="0 0 24 24"><path d="M5 3a2 2 0 00-2 2v16l9-4 9 4V5a2 2 0 00-2-2H5z" /></svg>
+          <span class="hidden sm:inline">Library</span>
+          <span id="headerLibraryBadge" class="inline-flex items-center justify-center min-w-[18px] h-[18px] px-1 rounded-full bg-rose-600 text-white text-[10px] font-bold">0</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Strip -->
+    <div class="md:hidden border-t border-slateBorder/80 px-4 py-2 flex items-center justify-between gap-2 text-xs font-semibold">
+      <div class="flex items-center gap-1.5">
+        <button onclick="switchView('home')" data-nav="home" class="nav-link px-3 py-1.5 rounded-lg transition-all">Home</button>
+        <button onclick="switchView('schedule')" data-nav="schedule" class="nav-link px-3 py-1.5 rounded-lg transition-all">Schedule</button>
+        <button onclick="switchView('azlist')" data-nav="azlist" class="nav-link px-3 py-1.5 rounded-lg transition-all">A–Z List</button>
+      </div>
+      <button onclick="openFeedbackModal()" class="px-2.5 py-1.5 rounded-lg text-orange-400 hover:bg-white/5">Feedback</button>
+    </div>
+  </header>
+
+  <!-- ==================== SUBTLE CLOUD SYNC STATUS BAR ==================== -->
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-4">
+    <div class="flex flex-wrap items-center justify-between gap-2">
+      <div id="syncStatusPill" class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slateSurface border border-slateBorder text-[11px] font-semibold text-amber-400">
+        <span class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
+        <span>Local Mode — Paste Firebase Config to go live worldwide</span>
+      </div>
+      <button id="seedCloudBannerBtn" onclick="seedStarterLibraryToCloud()" class="hidden px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-500/40 text-emerald-400 hover:bg-emerald-500 hover:text-slate-950 text-[11px] font-bold transition-colors">
+        ↑ Upload Starter Library to Cloud
+      </button>
+    </div>
+  </div>
+
+  <!-- ==================== MAIN CONTENT CONTAINER ==================== -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-5 sm:pt-6 space-y-10">
+
+    <!-- ==================== 1. HOME VIEW ==================== -->
+    <section id="view-home" class="space-y-10">
+
+      <!-- Rotating Hero Spotlight Carousel -->
+      <div id="heroCarousel" class="relative rounded-3xl overflow-hidden border border-slateBorder bg-slateSurface shadow-2xl min-h-[340px] sm:min-h-[420px]">
+        <!-- Rendered by JS -->
+      </div>
+
+      <!-- Continue Watching Strip -->
+      <div id="cwSection" class="space-y-4">
+        <div class="flex items-center justify-between gap-3">
+          <div class="flex items-center gap-2.5">
+            <span class="w-1 h-5 rounded-full bg-gradient-to-b from-orange-400 to-rose-600"></span>
+            <h2 class="text-lg sm:text-xl font-bold text-white">Continue Watching <span class="text-slate-400 text-sm font-medium">(<span id="cwCount">0</span>)</span></h2>
+          </div>
+          <div class="flex items-center gap-4 text-xs font-semibold">
+            <button onclick="clearContinueWatching()" class="text-slate-400 hover:text-white transition-colors">Clear All</button>
+            <button onclick="toggleLibraryDrawer(true, 'history')" class="text-orange-400 hover:text-orange-300 transition-colors">View All →</button>
+          </div>
+        </div>
+        <div id="continueWatchingStrip" class="flex gap-4 overflow-x-auto no-scrollbar pb-2"></div>
+      </div>
+
+      <!-- Today's Drops / Daily Releases Strip -->
+      <div class="space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div class="flex items-center gap-2.5">
+            <span class="w-1 h-5 rounded-full bg-emerald-500"></span>
+            <h2 class="text-lg sm:text-xl font-bold text-white">Today's Drops <span class="text-xs font-semibold text-emerald-400 bg-emerald-500/10 border border-emerald-500/25 px-2.5 py-0.5 rounded-full ml-1">Daily Hindi Releases</span></h2>
+          </div>
+          <button onclick="openDailyDropModal()" class="admin-only inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-slateSurface hover:bg-slate-800 border border-slateBorder text-xs font-semibold text-orange-400 transition-colors">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/></svg>
+            <span>Add Daily Drop</span>
+          </button>
+        </div>
+        <div id="todaysDropsStrip" class="flex gap-4 overflow-x-auto no-scrollbar pb-2"></div>
+      </div>
+
+      <!-- Platform Filter Pills + Spacious Catalog Grid -->
+      <div class="space-y-5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div class="flex items-center gap-2.5">
+            <span class="w-1 h-5 rounded-full bg-gradient-to-b from-orange-400 to-rose-600"></span>
+            <h2 class="text-lg sm:text-xl font-bold text-white">Hindi Dub Catalog</h2>
+            <span id="homeGridCount" class="text-xs font-semibold text-slate-400 bg-slateSurface border border-slateBorder px-2.5 py-0.5 rounded-full">0</span>
+          </div>
+          <button onclick="switchView('azlist')" class="self-start sm:self-auto text-xs font-semibold text-orange-400 hover:text-orange-300">Open Full A–Z List →</button>
+        </div>
+
+        <div id="platformPillsRow" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1"></div>
+
+        <div id="homeCatalogGrid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4 sm:gap-5"></div>
+      </div>
+    </section>
+
+    <!-- ==================== 2. SCHEDULE VIEW ==================== -->
+    <section id="view-schedule" class="hidden space-y-6">
+      <div class="flex flex-wrap items-end justify-between gap-4 pb-2 border-b border-slateBorder">
+        <div>
+          <h1 class="font-display text-3xl sm:text-4xl text-white tracking-wide">Release Schedule</h1>
+          <p id="istClockText" class="text-xs sm:text-sm font-semibold text-orange-400 mt-1.5">Current Time (IST): Loading...</p>
+        </div>
+        <button onclick="openScheduleModal()" class="admin-only inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-orange-500 hover:bg-orange-400 text-white text-xs sm:text-sm font-bold shadow-lg shadow-orange-500/20 transition-all">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/></svg>
+          <span>Add Schedule</span>
+        </button>
+      </div>
+
+      <div id="scheduleDayTabs" class="flex gap-3 overflow-x-auto no-scrollbar pb-1"></div>
+      <div id="scheduleCardsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+    </section>
+
+    <!-- ==================== 3. A-Z LIST VIEW ==================== -->
+    <section id="view-azlist" class="hidden space-y-6">
+      <div class="flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <h1 class="font-display text-3xl sm:text-4xl text-white tracking-wide">A–Z Catalog</h1>
+          <p class="text-xs sm:text-sm text-slate-400 mt-1">Browse all official Hindi-dubbed series &amp; movies across India</p>
+        </div>
+        <div class="flex items-center gap-2">
+          <span id="azTitleCount" class="px-3 py-1.5 rounded-xl bg-slateSurface border border-slateBorder text-xs font-bold text-orange-400">0 Titles</span>
+          <div class="inline-flex rounded-xl overflow-hidden border border-slateBorder bg-slateSurface">
+            <button id="azGridBtn" onclick="setAzLayout('grid')" class="p-2 transition-colors" title="Grid View">
+              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+            </button>
+            <button id="azListBtn" onclick="setAzLayout('list')" class="p-2 transition-colors" title="List View">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="rounded-2xl bg-slateSurface border border-slateBorder p-4 sm:p-5 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div class="flex flex-wrap items-center gap-2">
+            <button onclick="setAzType('ALL')" data-aztype="ALL" class="az-type-btn px-4 py-2 rounded-xl text-xs font-bold border transition-all">ALL</button>
+            <button onclick="setAzType('Series')" data-aztype="Series" class="az-type-btn px-4 py-2 rounded-xl text-xs font-bold border transition-all">SERIES &amp; EPISODES</button>
+            <button onclick="setAzType('Movie')" data-aztype="Movie" class="az-type-btn px-4 py-2 rounded-xl text-xs font-bold border transition-all">MOVIES</button>
+            <button onclick="openRandomAnime()" class="px-4 py-2 rounded-xl text-xs font-bold bg-obsidian border border-slateBorder text-orange-400 hover:border-orange-500 transition-all">RANDOM</button>
+          </div>
+          <div id="azLangPills" class="flex items-center gap-2 overflow-x-auto no-scrollbar"></div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+          <input id="azSearchInput" type="text" placeholder="Search title, Hindi name, genre..." class="w-full bg-obsidian border border-slateBorder focus:border-orange-500 rounded-xl px-4 py-2.5 text-sm text-white placeholder-slate-500 outline-none transition-colors" />
+          <select id="azCategorySelect" onchange="renderAzList()" class="w-full bg-obsidian border border-slateBorder focus:border-orange-500 rounded-xl px-3.5 py-2.5 text-sm text-slate-200 font-medium outline-none">
+            <option value="All">All Platforms &amp; Genres</option>
+            <option value="Crunchyroll">Crunchyroll India</option>
+            <option value="Netflix">Netflix India</option>
+            <option value="Muse India">Muse India</option>
+            <option value="Ani-One India">Ani-One India</option>
+            <option value="Amazon MX Player">Amazon MX Player</option>
+            <option value="JioHotstar">JioHotstar &amp; Classics</option>
+            <option value="Action">Action</option>
+            <option value="Adventure">Adventure</option>
+            <option value="Fantasy">Fantasy</option>
+            <option value="Romance">Romance</option>
+            <option value="Sports">Sports</option>
+            <option value="Comedy">Comedy</option>
+          </select>
+          <select id="azSortSelect" onchange="renderAzList()" class="w-full bg-obsidian border border-slateBorder focus:border-orange-500 rounded-xl px-3.5 py-2.5 text-sm text-slate-200 font-medium outline-none">
+            <option value="az">Sort: A → Z</option>
+            <option value="za">Sort: Z → A</option>
+            <option value="rating">Sort: Highest Rated</option>
+            <option value="newest">Sort: Newest</option>
+          </select>
+        </div>
+
+        <div id="azLetterBar" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pt-1"></div>
+      </div>
+
+      <div id="azResultsContainer"></div>
+    </section>
+
+  </main>
+
+  <!-- ==================== SHOW DETAIL / WATCH & DOWNLOAD MODAL ==================== -->
+  <div id="showDetailModal" class="fixed inset-0 z-50 hidden bg-black/85 backdrop-blur-sm overflow-y-auto">
+    <div class="min-h-screen sm:min-h-0 max-w-5xl mx-auto bg-obsidian sm:my-6 sm:rounded-3xl sm:border border-slateBorder shadow-2xl overflow-hidden flex flex-col">
+
+      <!-- Wide Cinematic Banner Header -->
+      <div class="relative h-56 sm:h-72 w-full overflow-hidden bg-slateSurface">
+        <div id="sdBannerBg" class="absolute inset-0"></div>
+        <div class="absolute inset-0 bg-gradient-to-t from-obsidian via-obsidian/70 to-black/30"></div>
+
+        <div class="absolute top-4 left-4 right-4 flex items-center justify-between gap-2 z-10">
+          <button onclick="closeShowDetail()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-black/60 backdrop-blur-md border border-white/15 text-white text-xs font-semibold hover:bg-orange-500 transition-colors">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+            <span>Back</span>
+          </button>
+          <div class="flex items-center gap-2">
+            <button onclick="deleteActiveAnime()" class="admin-only px-3 py-1.5 rounded-xl bg-rose-600/80 hover:bg-rose-600 border border-rose-400/30 text-white text-xs font-bold transition-colors">Delete</button>
+            <button id="sdWatchlistBtn" onclick="toggleWatchlist(state.activeAnimeId)" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-black/60 backdrop-blur-md border border-white/15 text-white text-xs font-semibold hover:border-orange-500 transition-colors"></button>
+            <button onclick="closeShowDetail()" class="p-2 rounded-xl bg-black/60 backdrop-blur-md border border-white/15 text-white hover:bg-rose-600 transition-colors" aria-label="Close">✕</button>
+          </div>
+        </div>
+
+        <div class="absolute bottom-4 left-4 right-4 sm:bottom-6 sm:left-6 sm:right-6 flex items-end gap-4 sm:gap-6">
+          <div id="sdPosterThumb" class="hidden sm:block w-28 md:w-32 aspect-[2/3] rounded-2xl overflow-hidden border-2 border-slateBorder shadow-2xl shrink-0 bg-obsidian"></div>
+          <div class="min-w-0 space-y-2 pb-1">
+            <div class="flex flex-wrap items-center gap-2">
+              <span id="sdPlatformBadge" class="px-2.5 py-0.5 rounded-md bg-orange-500 text-white text-[10px] font-bold uppercase tracking-wider"></span>
+              <span id="sdRatingBadge" class="px-2 py-0.5 rounded-md bg-black/70 border border-white/15 text-amber-400 text-[11px] font-bold"></span>
+              <span id="sdYearBadge" class="px-2 py-0.5 rounded-md bg-black/70 border border-white/15 text-slate-300 text-[11px] font-semibold"></span>
+            </div>
+            <h2 id="sdTitle" class="text-2xl sm:text-3xl font-extrabold text-white leading-tight truncate"></h2>
+            <p id="sdHindiTitle" class="font-hindi text-sm sm:text-base text-orange-300 font-semibold"></p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Modal Body -->
+      <div class="p-5 sm:p-7 space-y-6">
+        <div id="sdDescriptionBlock" class="space-y-3 text-sm sm:text-[15px] leading-relaxed text-slate-300 border-b border-slateBorder pb-5"></div>
+
+        <!-- Watched Progress Bar -->
+        <div class="rounded-2xl bg-slateSurface border border-slateBorder p-4 flex flex-wrap items-center gap-4">
+          <span id="sdWatchedLabel" class="text-xs sm:text-sm font-bold text-white shrink-0">Watched: 0 / 0</span>
+          <div class="flex-1 min-w-[140px] h-2 rounded-full bg-slate-800 overflow-hidden">
+            <div id="sdProgressBar" class="h-full bg-gradient-to-r from-orange-500 to-rose-500 rounded-full transition-all duration-300" style="width:0%"></div>
+          </div>
+          <div class="flex items-center gap-2 shrink-0">
+            <button onclick="jumpToEp1()" class="px-3 py-1.5 rounded-xl bg-orange-500/15 border border-orange-500/40 text-orange-400 text-xs font-bold hover:bg-orange-500 hover:text-white transition-colors">↓ Ep 1</button>
+            <button onclick="resetShowProgress()" class="px-3 py-1.5 rounded-xl bg-slate-800 text-slate-300 hover:text-rose-400 text-xs font-semibold transition-colors">Reset</button>
+          </div>
+        </div>
+
+        <!-- Tabs: SEASONS / RELATED SERIES / MOVIES -->
+        <div class="space-y-3">
+          <div class="flex flex-wrap items-center gap-2">
+            <button onclick="setSdTab('seasons')" data-sdtab="seasons" class="sd-tab-btn px-4 py-1.5 rounded-xl text-xs font-bold border transition-all"></button>
+            <button onclick="setSdTab('related')" data-sdtab="related" class="sd-tab-btn px-4 py-1.5 rounded-xl text-xs font-bold border transition-all"></button>
+            <button onclick="setSdTab('movies')" data-sdtab="movies" class="sd-tab-btn px-4 py-1.5 rounded-xl text-xs font-bold border transition-all"></button>
+          </div>
+          <div id="sdTabCards" class="flex gap-3.5 overflow-x-auto no-scrollbar pb-1"></div>
+        </div>
+
+        <!-- Built-in Online Media Player -->
+        <div class="space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <span id="sdActiveEpBadge" class="px-2.5 py-1 rounded-lg bg-rose-600 text-white text-xs font-bold shrink-0">EP 01</span>
+              <h3 id="sdActiveEpTitle" class="font-bold text-sm sm:text-base text-white truncate">Episode 1</h3>
+            </div>
+            <button onclick="toggleEditLinksPanel()" class="admin-only px-3.5 py-1.5 rounded-xl bg-slateSurface hover:bg-slate-800 border border-slateBorder text-xs font-semibold text-orange-400 transition-colors">
+              ✎ Edit Links
+            </button>
+          </div>
+
+          <div id="sdPlayerBox" class="relative aspect-video w-full rounded-2xl overflow-hidden bg-slate-950 border border-slateBorder flex items-center justify-center"></div>
+
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <button onclick="stepEpisode(-1)" class="px-4 py-2 rounded-xl bg-slateSurface border border-slateBorder hover:border-orange-500/60 text-xs font-semibold text-white transition-colors">← Prev Ep</button>
+              <button onclick="stepEpisode(1)" class="px-4 py-2 rounded-xl bg-slateSurface border border-slateBorder hover:border-orange-500/60 text-xs font-semibold text-white transition-colors">Next Ep →</button>
+            </div>
+            <button id="sdActiveDownloadBtn" class="px-5 py-2 rounded-xl bg-gradient-to-r from-orange-500 to-rose-600 hover:opacity-95 text-white text-xs sm:text-sm font-bold shadow-lg shadow-orange-500/20">
+              ⬇ Download Episode
+            </button>
+          </div>
+
+          <!-- Inline Edit Links Panel (Admin / Local Mode) -->
+          <div id="sdEditLinksPanel" class="hidden rounded-2xl bg-slateSurface border border-orange-500/40 p-4 sm:p-5 space-y-3 text-xs">
+            <div class="flex items-center justify-between">
+              <span class="font-bold text-orange-400 uppercase tracking-wider">Edit Stream, Download &amp; Artwork URLs</span>
+              <button onclick="toggleEditLinksPanel()" class="text-slate-400 hover:text-white">Close</button>
+            </div>
+            <p class="text-[11px] text-slate-400">Tip: Direct <code>.jpg / .png / .webp</code> links (e.g. Postimages / Imgur) are most reliable. Pasted Google Drive viewer links are auto-converted into thumbnail preview URLs.</p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label class="block text-slate-400 mb-1">Stream URL (.mp4 / .m3u8 / YouTube / Embed)</label>
+                <input id="editStreamUrl" type="url" placeholder="https://..." class="w-full bg-obsidian border border-slateBorder focus:border-orange-500 rounded-xl px-3 py-2 text-white outline-none" />
+              </div>
+              <div>
+                <label class="block text-slate-400 mb-1">Download URL</label>
+                <input id="editDownloadUrl" type="url" placeholder="https://..." class="w-full bg-obsidian border border-slateBorder focus:border-orange-500 rounded-xl px-3 py-2 text-white outline-none" />
+              </div>
+              <div>
+                <label class="block text-slate-400 mb-1">Custom Poster URL (2:3)</label>
+                <input id="editPosterUrl" type="url" oninput="updateEditArtworkPreview()" placeholder="https://i.postimg.cc/...jpg" class="w-full bg-obsidian border border-slateBorder focus:border-orange-500 rounded-xl px-3 py-2 text-white outline-none" />
+              </div>
+              <div>
+                <label class="block text-slate-400 mb-1">Custom Banner URL (16:9)</label>
+                <input id="editBannerUrl" type="url" oninput="updateEditArtworkPreview()" placeholder="https://i.postimg.cc/...jpg" class="w-full bg-obsidian border border-slateBorder focus:border-orange-500 rounded-xl px-3 py-2 text-white outline-none" />
+              </div>
+            </div>
+            <div id="editArtworkPreviewRow" class="flex items-center gap-3 pt-1"></div>
+            <div class="flex justify-end">
+              <button onclick="saveEditedLinks()" class="px-5 py-2 rounded-xl bg-orange-500 hover:bg-orange-400 text-white font-bold">Save Links</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Unlimited Episodes List -->
+        <div id="episodesSection" class="rounded-2xl bg-slateSurface border border-slateBorder p-4 sm:p-5 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h3 class="font-bold text-base sm:text-lg text-white">Episodes <span class="text-slate-400 text-sm font-medium">(<span id="sdEpCountLabel">0</span>)</span></h3>
+            <div class="admin-only flex items-center gap-2">
+              <button onclick="addSingleEpisode()" class="px-3.5 py-1.5 rounded-xl bg-orange-500/15 border border-orange-500/40 text-orange-400 text-xs font-bold hover:bg-orange-500 hover:text-white transition-colors">+ Add Episode</button>
+              <button onclick="toggleBulkAddPanel()" class="px-3.5 py-1.5 rounded-xl bg-rose-500/15 border border-rose-500/40 text-rose-400 text-xs font-bold hover:bg-rose-500 hover:text-white transition-colors">Bulk Add</button>
+            </div>
+          </div>
+
+          <div id="sdBulkAddPanel" class="hidden p-3.5 rounded-xl bg-obsidian border border-rose-500/40 flex flex-wrap items-center gap-2.5 text-xs">
+            <span class="text-slate-300 font-semibold">Generate episodes from:</span>
+            <input id="bulkStartInput" type="number" min="1" value="1" class="w-16 bg-slateSurface border border-slateBorder rounded-lg px-2.5 py-1.5 text-white outline-none" />
+            <span class="text-slate-400">to</span>
+            <input id="bulkEndInput" type="number" min="1" value="24" class="w-16 bg-slateSurface border border-slateBorder rounded-lg px-2.5 py-1.5 text-white outline-none" />
+            <button onclick="generateBulkEpisodes()" class="px-4 py-1.5 rounded-lg bg-rose-600 hover:bg-rose-500 text-white font-bold">Generate</button>
+          </div>
+
+          <div id="sdEpisodeList" class="space-y-2.5 max-h-[420px] overflow-y-auto pr-1"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== ADMIN LOGIN & CLOUD MENU MODAL ==================== -->
+  <div id="adminAuthModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+    <div class="w-full max-w-sm rounded-3xl bg-slateSurface border border-slateBorder overflow-hidden shadow-2xl">
+      <div class="px-5 py-4 border-b border-slateBorder flex items-center justify-between bg-obsidian/50">
+        <h3 class="font-display text-lg text-white">Admin Mode</h3>
+        <button onclick="closeAdminAuthModal()" class="p-1.5 rounded-lg hover:bg-white/10 text-slate-300">✕</button>
+      </div>
+
+      <!-- Shown when signed out -->
+      <div id="adminLoginView" class="p-5 space-y-4">
+        <p id="adminAuthHint" class="text-xs text-slate-400 leading-relaxed">Sign in with your Firebase Admin email &amp; password to publish anime, posters, and episode links live for everyone worldwide.</p>
+        <form onsubmit="handleAdminSignIn(event)" class="space-y-3 text-sm">
+          <div>
+            <label class="block text-xs text-slate-400 mb-1">Admin Email</label>
+            <input id="adminEmailInput" required type="email" placeholder="you@gmail.com" class="w-full bg-obsidian border border-slateBorder focus:border-orange-500 rounded-xl px-3 py-2 text-white outline-none" />
+          </div>
+          <div>
+            <label class="block text-xs text-slate-400 mb-1">Password</label>
+            <input id="adminPasswordInput" required type="password" placeholder="••••••••" class="w-full bg-obsidian border border-slateBorder focus:border-orange-500 rounded-xl px-3 py-2 text-white outline-none" />
+          </div>
+          <p id="adminLoginError" class="hidden text-xs text-rose-400 font-semibold"></p>
+          <button type="submit" class="w-full py-2.5 rounded-xl bg-orange-500 hover:bg-orange-400 text-white font-bold">Sign In as Admin</button>
+        </form>
+      </div>
+
+      <!-- Shown when signed in as Admin -->
+      <div id="adminLoggedInView" class="hidden p-5 space-y-3 text-sm">
+        <div class="p-3 rounded-xl bg-emerald-500/10 border border-emerald-500/30">
+          <p class="text-[11px] font-bold text-emerald-400 uppercase tracking-wider">Admin Active</p>
+          <p id="adminActiveEmail" class="text-xs text-white truncate mt-0.5"></p>
+        </div>
+        <button onclick="closeAdminAuthModal(); openAdminModal();" class="w-full py-2.5 rounded-xl bg-orange-500 hover:bg-orange-400 text-white font-bold text-xs">+ Add New Anime</button>
+        <button onclick="closeAdminAuthModal(); openDailyDropModal();" class="w-full py-2.5 rounded-xl bg-obsidian border border-slateBorder hover:border-orange-500 text-white font-semibold text-xs">+ Add Daily Drop</button>
+        <button onclick="seedStarterLibraryToCloud()" class="w-full py-2.5 rounded-xl bg-emerald-500/15 border border-emerald-500/40 text-emerald-400 hover:bg-emerald-500 hover:text-slate-950 font-bold text-xs transition-colors">↑ Upload Starter Library to Cloud</button>
+        <button onclick="handleAdminSignOut()" class="w-full py-2.5 rounded-xl bg-rose-600/20 border border-rose-500/40 text-rose-400 hover:bg-rose-600 hover:text-white font-bold text-xs transition-colors">Sign Out</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MY ANIME LIBRARY SLIDE-OVER DRAWER ==================== -->
+  <div id="libraryDrawer" class="fixed inset-0 z-50 hidden">
+    <div onclick="toggleLibraryDrawer(false)" class="absolute inset-0 bg-black/75 backdrop-blur-sm"></div>
+    <aside class="absolute right-0 top-0 bottom-0 w-full max-w-md bg-obsidian border-l border-slateBorder flex flex-col shadow-2xl">
+      <div class="px-5 py-4 border-b border-slateBorder bg-slateSurface flex items-center justify-between">
+        <h2 class="font-display text-xl text-white">My Anime Library</h2>
+        <div class="flex items-center gap-2">
+          <button onclick="toggleLibraryDrawer(false); openRandomAnime();" class="px-3 py-1.5 rounded-xl bg-orange-500/15 border border-orange-500/40 text-orange-400 text-xs font-bold hover:bg-orange-500 hover:text-white transition-colors">RANDOM</button>
+          <button onclick="toggleLibraryDrawer(false)" class="p-1.5 rounded-lg hover:bg-white/10 text-slate-300 hover:text-white">✕</button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-2 border-b border-slateBorder bg-slateSurface/50 text-xs font-bold">
+        <button id="libTabWatchlist" onclick="switchLibraryTab('watchlist')" class="py-3.5 flex items-center justify-center gap-2 border-b-2 transition-colors">
+          <span>WATCHLIST</span>
+          <span id="libWatchlistCount" class="min-w-[20px] h-[20px] px-1 rounded-full bg-rose-600 text-white text-[10px] flex items-center justify-center">0</span>
+        </button>
+        <button id="libTabHistory" onclick="switchLibraryTab('history')" class="py-3.5 flex items-center justify-center gap-2 border-b-2 transition-colors">
+          <span>HISTORY</span>
+          <span id="libHistoryCount" class="min-w-[20px] h-[20px] px-1 rounded-full bg-slate-700 text-white text-[10px] flex items-center justify-center">0</span>
+        </button>
+      </div>
+
+      <div id="libContentContainer" class="flex-1 overflow-y-auto p-4 space-y-3"></div>
+
+      <div class="px-5 py-3.5 border-t border-slateBorder bg-slateSurface flex items-center justify-between text-xs font-bold">
+        <button onclick="openBackupModal()" class="text-sky-400 hover:text-sky-300">Backup / Sync</button>
+        <button onclick="clearCurrentLibraryTab()" class="text-rose-400 hover:text-rose-300">Clear List</button>
+      </div>
+    </aside>
+  </div>
+
+  <!-- ==================== + ADD ANIME MODAL ==================== -->
+  <div id="adminModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm overflow-y-auto">
+    <div class="w-full max-w-3xl rounded-3xl bg-slateSurface border border-slateBorder overflow-hidden my-auto max-h-[92vh] flex flex-col shadow-2xl">
+      <div class="px-6 py-4 border-b border-slateBorder flex items-center justify-between bg-obsidian/50">
+        <div>
+          <h3 class="font-display text-xl text-white">Add New Hindi Dub Anime</h3>
+          <p class="text-xs text-slate-400">Saves to Cloud Firestore automatically when connected</p>
+        </div>
+        <button onclick="closeAdminModal()" class="p-2 rounded-xl hover:bg-white/10 text-slate-300 hover:text-white">✕</button>
+      </div>
+
+      <form onsubmit="handleAddAnime(event)" class="p-6 overflow-y-auto grid grid-cols-1 md:grid-cols-3 gap-6 text-sm">
+        <div class="md:col-span-2 space-y-3.5">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs text-slate-400 mb-1">English Title *</label>
+              <input id="addTitle" required oninput="updateAddPreview()" type="text" placeholder="e.g. Solo Leveling" class="w-full bg-obsidian border border-slateBorder focus:border-orange-500 rounded-xl px-3 py-2 text-white outline-none" />
+            </div>
+            <div>
+              <label class="block text-xs text-slate-400 mb-1">Hindi Title</label>
+              <input id="addHindiTitle" oninput="updateAddPreview()" type="text" placeholder="e.g. सोलो लेवलिंग" class="w-full bg-obsidian border border-slateBorder focus:border-orange-500 rounded-xl px-3 py-2 text-white font-hindi outline-none" />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
+            <div>
+              <label class="block text-xs text-slate-400 mb-1">Platform</label>
+              <select id="addPlatform" onchange="updateAddPreview()" class="w-full bg-obsidian border border-slateBorder rounded-xl px-3 py-2 text-white outline-none">
+                <option value="Crunchyroll">Crunchyroll</option>
+                <option value="Netflix">Netflix</option>
+                <option value="Muse India">Muse India</option>
+                <option value="Ani-One India">Ani-One India</option>
+                <option value="Amazon MX Player">Amazon MX Player</option>
+                <option value="JioHotstar">JioHotstar</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs text-slate-400 mb-1">Type</label>
+              <select id="addType" onchange="updateAddPreview()" class="w-full bg-obsidian border border-slateBorder rounded-xl px-3 py-2 text-white outline-none">
+                <option value="Series">Series</option>
+                <option value="Movie">Movie</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs text-slate-400 mb-1">Starting Eps</label>
+              <input id="addEpCount" oninput="updateAddPreview()" type="number" min="1" value="12" class="w-full bg-obsidian border border-slateBorder rounded-xl px-3 py-2 text-white outline-none" />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-3 gap-3">
+            <div>
+              <label class="block text-xs text-slate-400 mb-1">Rating</label>
+              <input id="addRating" oninput="updateAddPreview()" type="text" value="8.7" class="w-full bg-obsidian border border-slateBorder rounded-xl px-3 py-2 text-white outline-none" />
+            </div>
+            <div>
+              <label class="block text-xs text-slate-400 mb-1">Year</label>
+              <input id="addYear" type="number" value="2026" class="w-full bg-obsidian border border-slateBorder rounded-xl px-3 py-2 text-white outline-none" />
+            </div>
+            <div>
+              <label class="block text-xs text-slate-400 mb-1">Genre</label>
+              <input id="addGenres" type="text" value="Action, Fantasy" class="w-full bg-obsidian border border-slateBorder rounded-xl px-3 py-2 text-white outline-none" />
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs text-slate-400 mb-1">Audio Tags (comma separated)</label>
+            <input id="addLanguages" type="text" value="Hindi Dub, Tamil, Telugu" class="w-full bg-obsidian border border-slateBorder rounded-xl px-3 py-2 text-white outline-none" />
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs text-slate-400 mb-1">Poster URL (2:3)</label>
+              <input id="addPosterUrl" oninput="updateAddPreview()" type="url" placeholder="https://i.postimg.cc/...jpg" class="w-full bg-obsidian border border-slateBorder focus:border-orange-500 rounded-xl px-3 py-2 text-white outline-none" />
+            </div>
+            <div>
+              <label class="block text-xs text-slate-400 mb-1">Banner URL (16:9)</label>
+              <input id="addBannerUrl" type="url" placeholder="https://i.postimg.cc/...jpg" class="w-full bg-obsidian border border-slateBorder focus:border-orange-500 rounded-xl px-3 py-2 text-white outline-none" />
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs text-slate-400 mb-1">Synopsis</label>
+            <textarea id="addDesc" rows="2" placeholder="Brief summary of the anime..." class="w-full bg-obsidian border border-slateBorder focus:border-orange-500 rounded-xl px-3 py-2 text-white outline-none"></textarea>
+          </div>
+
+          <button type="submit" class="w-full py-2.5 rounded-xl bg-gradient-to-r from-orange-500 to-rose-600 hover:opacity-95 text-white font-bold shadow-lg shadow-orange-500/20">Save Anime</button>
+        </div>
+
+        <div class="flex flex-col items-center justify-start gap-2 pt-1">
+          <span class="text-[11px] font-bold uppercase tracking-widest text-slate-400">Live Poster Preview</span>
+          <div id="addLivePreview" class="w-48 rounded-2xl bg-obsidian border border-slateBorder overflow-hidden shadow-xl"></div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== + ADD DAILY DROP MODAL ==================== -->
+  <div id="dailyDropModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+    <div class="w-full max-w-md rounded-3xl bg-slateSurface border border-slateBorder overflow-hidden shadow-2xl">
+      <div class="px-5 py-4 border-b border-slateBorder flex items-center justify-between bg-obsidian/50">
+        <h3 class="font-display text-lg text-white">Add Daily Drop</h3>
+        <button onclick="closeDailyDropModal()" class="p-1.5 rounded-lg hover:bg-white/10 text-slate-300">✕</button>
+      </div>
+      <form onsubmit="handleAddDailyDrop(event)" class="p-5 space-y-3.5 text-sm">
+        <div>
+          <label class="block text-xs text-slate-400 mb-1">Anime Title *</label>
+          <input id="ddTitle" required type="text" placeholder="e.g. Solo Leveling S2" class="w-full bg-obsidian border border-slateBorder rounded-xl px-3 py-2 text-white outline-none" />
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs text-slate-400 mb-1">Episode #</label>
+            <input id="ddEp" required type="number" min="1" value="1" class="w-full bg-obsidian border border-slateBorder rounded-xl px-3 py-2 text-white outline-none" />
+          </div>
+          <div>
+            <label class="block text-xs text-slate-400 mb-1">Time (IST)</label>
+            <input id="ddTime" required type="time" value="20:00" class="w-full bg-obsidian border border-slateBorder rounded-xl px-3 py-2 text-white outline-none" />
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs text-slate-400 mb-1">Audio Label</label>
+          <input id="ddAudio" type="text" value="Hindi Dub" class="w-full bg-obsidian border border-slateBorder rounded-xl px-3 py-2 text-white outline-none" />
+        </div>
+        <div>
+          <label class="block text-xs text-slate-400 mb-1">Poster URL (optional)</label>
+          <input id="ddPosterUrl" type="url" placeholder="https://..." class="w-full bg-obsidian border border-slateBorder rounded-xl px-3 py-2 text-white outline-none" />
+        </div>
+        <button type="submit" class="w-full py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold">Publish Daily Drop</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== + ADD SCHEDULE MODAL ==================== -->
+  <div id="scheduleModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+    <div class="w-full max-w-md rounded-3xl bg-slateSurface border border-slateBorder overflow-hidden shadow-2xl">
+      <div class="px-5 py-4 border-b border-slateBorder flex items-center justify-between bg-obsidian/50">
+        <h3 class="font-display text-lg text-white">Add Schedule</h3>
+        <button onclick="closeScheduleModal()" class="p-1.5 rounded-lg hover:bg-white/10 text-slate-300">✕</button>
+      </div>
+      <form onsubmit="handleAddSchedule(event)" class="p-5 space-y-3.5 text-sm">
+        <div>
+          <label class="block text-xs text-slate-400 mb-1">Anime Title *</label>
+          <input id="schTitle" required type="text" placeholder="e.g. Dandadan Season 2" class="w-full bg-obsidian border border-slateBorder focus:border-orange-500 rounded-xl px-3 py-2 text-white outline-none" />
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs text-slate-400 mb-1">Day</label>
+            <select id="schDay" class="w-full bg-obsidian border border-slateBorder rounded-xl px-3 py-2 text-white outline-none">
+              <option value="0">Sunday</option>
+              <option value="1">Monday</option>
+              <option value="2">Tuesday</option>
+              <option value="3">Wednesday</option>
+              <option value="4">Thursday</option>
+              <option value="5">Friday</option>
+              <option value="6">Saturday</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs text-slate-400 mb-1">Episode #</label>
+            <input id="schEp" required type="number" min="1" value="1" class="w-full bg-obsidian border border-slateBorder rounded-xl px-3 py-2 text-white outline-none" />
+          </div>
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs text-slate-400 mb-1">Time (IST, 24h)</label>
+            <input id="schTime" required type="time" value="19:30" class="w-full bg-obsidian border border-slateBorder rounded-xl px-3 py-2 text-white outline-none" />
+          </div>
+          <div>
+            <label class="block text-xs text-slate-400 mb-1">Audio Label</label>
+            <input id="schAudio" type="text" value="Hindi Dub" class="w-full bg-obsidian border border-slateBorder rounded-xl px-3 py-2 text-white outline-none" />
+          </div>
+        </div>
+        <button type="submit" class="w-full py-2.5 rounded-xl bg-orange-500 hover:bg-orange-400 text-white font-bold">Add to Schedule</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== FEEDBACK & REQUEST MODAL ==================== -->
+  <div id="feedbackModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm overflow-y-auto">
+    <div class="w-full max-w-lg rounded-3xl bg-slateSurface border border-slateBorder overflow-hidden my-auto max-h-[90vh] flex flex-col shadow-2xl">
+      <div class="px-5 py-4 border-b border-slateBorder flex items-center justify-between bg-obsidian/50">
+        <h3 class="font-display text-lg text-white">Feedback &amp; Anime Requests</h3>
+        <button onclick="closeFeedbackModal()" class="p-1.5 rounded-lg hover:bg-white/10 text-slate-300">✕</button>
+      </div>
+      <form onsubmit="handleFeedbackSubmit(event)" class="p-5 space-y-3 text-sm border-b border-slateBorder">
+        <div class="grid grid-cols-2 gap-3">
+          <input id="fbName" required type="text" placeholder="Your Name" class="bg-obsidian border border-slateBorder rounded-xl px-3 py-2 text-white outline-none" />
+          <select id="fbType" class="bg-obsidian border border-slateBorder rounded-xl px-3 py-2 text-white outline-none">
+            <option>Request Anime</option>
+            <option>Broken Link</option>
+            <option>Feedback</option>
+          </select>
+        </div>
+        <textarea id="fbMessage" required rows="2" placeholder="Which Hindi dub anime should we add?" class="w-full bg-obsidian border border-slateBorder rounded-xl px-3 py-2 text-white outline-none"></textarea>
+        <button type="submit" class="w-full py-2 rounded-xl bg-orange-500 hover:bg-orange-400 text-white font-bold">Submit</button>
+      </form>
+      <div id="fbList" class="p-5 space-y-2.5 overflow-y-auto max-h-60"></div>
+    </div>
+  </div>
+
+  <!-- ==================== BACKUP / SYNC MODAL ==================== -->
+  <div id="backupModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+    <div class="w-full max-w-sm rounded-3xl bg-slateSurface border border-slateBorder p-6 space-y-4 shadow-2xl">
+      <div class="flex items-center justify-between">
+        <h3 class="font-display text-lg text-sky-400">Backup / Sync</h3>
+        <button onclick="closeBackupModal()" class="p-1.5 rounded-lg hover:bg-white/10 text-slate-300">✕</button>
+      </div>
+      <p class="text-xs text-slate-400 leading-relaxed">Export your catalog, daily drops, schedule, watchlist, history, and custom episode links to a JSON file, or restore a saved backup anytime.</p>
+      <div class="space-y-2.5">
+        <button onclick="exportBackupJSON()" class="w-full py-2.5 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-bold text-sm">⬇ Export JSON Backup</button>
+        <button onclick="document.getElementById('importJsonInput').click()" class="w-full py-2.5 rounded-xl bg-obsidian border border-slateBorder hover:border-orange-500 text-white font-semibold text-sm">⬆ Import JSON Backup</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== TOAST NOTIFICATION ==================== -->
+  <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-[60] translate-y-20 opacity-0 pointer-events-none transition-all duration-300">
+    <div class="px-4 py-2.5 rounded-full bg-slateSurface border border-orange-500/50 text-xs sm:text-sm font-semibold text-white shadow-2xl flex items-center gap-2">
+      <span class="w-2 h-2 rounded-full bg-orange-500"></span>
+      <span id="toastText">Done</span>
+    </div>
+  </div>
+
+  <!-- ==================== APPLICATION SCRIPT (FIREBASE v10 MODULAR + FALLBACK) ==================== -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import {
+      getFirestore, collection, doc, setDoc, deleteDoc, addDoc, onSnapshot
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+    import {
+      getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+
+    // =========================================================================
+    // 1. PASTE YOUR FIREBASE CONFIG HERE TO ENABLE REAL-TIME WORLDWIDE SYNC
+    // =========================================================================
+    const firebaseConfig = {
+      apiKey: "PASTE_API_KEY",
+      authDomain: "PASTE_AUTH_DOMAIN",
+      projectId: "PASTE_PROJECT_ID",
+      storageBucket: "PASTE_STORAGE_BUCKET",
+      messagingSenderId: "PASTE_SENDER_ID",
+      appId: "PASTE_APP_ID"
+    };
+
+    // Add your Admin email(s) here. If left as placeholder, any signed-in Firebase user is treated as Admin.
+    const ADMIN_EMAILS = ["your-email@gmail.com"];
+
+    const DAYS = ['SUN', 'MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT'];
+    const PLATFORMS = ['All Platforms', 'Crunchyroll', 'Netflix', 'Muse India', 'Ani-One India', 'Amazon MX Player', 'JioHotstar'];
+    const LANGS = ['All Languages', 'Hindi Dub', 'Hindi Sub'];
+
+    // 32 Preloaded Authentic Hindi-Dubbed Anime
+    const DEFAULT_ANIME = [
+      { id: 'jjk', title: 'Jujutsu Kaisen', hindiTitle: 'जुजुत्सु काइसेन', type: 'Series', season: 'S2', seasonsCount: 2, platform: 'Crunchyroll', year: 2024, rating: '8.8', languages: ['Hindi Dub', 'Hindi Sub', 'Tamil', 'Telugu'], genres: ['Action', 'Fantasy'], colors: ['#e11d48', '#4f46e5', '#06b6d4'], motif: 'torii', hero: true, posterUrl: '', bannerUrl: '', description: 'Yuji Itadori swallows a cursed finger and joins Tokyo Jujutsu High to exorcise deadly curses threatening humanity.', episodes: Array.from({ length: 24 }, (_, i) => ({ num: i + 1, title: `Episode ${i + 1}`, duration: '24m', streamUrl: '', downloadUrl: '' })) },
+      { id: 'solo-leveling', title: 'Solo Leveling', hindiTitle: 'सोलो लेवलिंग', type: 'Series', season: 'S2', seasonsCount: 2, platform: 'Crunchyroll', year: 2025, rating: '8.7', languages: ['Hindi Dub', 'Tamil', 'Telugu'], genres: ['Action', 'Fantasy', 'Adventure'], colors: ['#6366f1', '#06b6d4', '#a855f7'], motif: 'dagger', hero: true, posterUrl: '', bannerUrl: '', description: 'Once dubbed the weakest E-rank hunter, Sung Jinwoo gains a secret system that allows him to level up endlessly.', episodes: Array.from({ length: 12 }, (_, i) => ({ num: i + 1, title: `Episode ${i + 1}`, duration: '24m', streamUrl: '', downloadUrl: '' })) },
+      { id: 'demon-slayer', title: 'Demon Slayer: Infinity Castle', hindiTitle: 'डीमन स्लेयर: इन्फिनिटी कैसल', type: 'Movie', season: 'Movie', seasonsCount: 4, platform: 'Crunchyroll', year: 2025, rating: '9.0', languages: ['Hindi Dub', 'Hindi Sub', 'Tamil', 'Telugu'], genres: ['Action', 'Fantasy', 'Adventure'], colors: ['#06b6d4', '#e11d48', '#10b981'], motif: 'wave', hero: true, posterUrl: '', bannerUrl: '', description: 'Tanjiro and the Hashira plunge into Muzan Kibutsuji’s shifting Infinity Castle for the final battle.', episodes: [{ num: 1, title: 'Full Movie (Hindi Dub)', duration: '2h 18m', streamUrl: '', downloadUrl: '' }] },
+      { id: 'naruto-shippuden', title: 'Naruto Shippuden', hindiTitle: 'नारुतो शिपूडेन', type: 'Series', season: 'S18', seasonsCount: 18, platform: 'Crunchyroll', year: 2026, rating: '8.9', languages: ['Hindi Dub', 'Hindi Sub', 'Tamil', 'Telugu', 'Malayalam', 'Bengali'], genres: ['Action', 'Adventure', 'Classic'], colors: ['#f97316', '#e11d48', '#38bdf8'], motif: 'spiral', hero: true, posterUrl: '', bannerUrl: '', description: 'Naruto Uzumaki returns to Konoha stronger than ever to save Sasuke and protect the ninja world from the Akatsuki.', episodes: Array.from({ length: 21 }, (_, i) => ({ num: i + 1, title: `The Fourth Great Ninja War — Part ${i + 1}`, duration: '23m', streamUrl: '', downloadUrl: '' })) },
+      { id: 'attack-on-titan', title: 'Attack on Titan', hindiTitle: 'अटैक ऑन टाइटन', type: 'Series', season: 'S4', seasonsCount: 4, platform: 'Muse India', year: 2025, rating: '9.0', languages: ['Hindi Dub', 'Hindi Sub'], genres: ['Action', 'Fantasy'], colors: ['#dc2626', '#f97316', '#334155'], motif: 'slash', posterUrl: '', bannerUrl: '', description: 'Humanity fights for survival behind towering walls against gigantic man-eating Titans.', episodes: Array.from({ length: 12 }, (_, i) => ({ num: i + 1, title: `Episode ${i + 1}`, duration: '24m', streamUrl: '', downloadUrl: '' })) },
+      { id: 'spy-x-family', title: 'SPY x FAMILY', hindiTitle: 'स्पाई x फैमिली', type: 'Series', season: 'S2', seasonsCount: 2, platform: 'Muse India', year: 2025, rating: '8.5', languages: ['Hindi Dub', 'Tamil', 'Telugu'], genres: ['Comedy', 'Action'], colors: ['#10b981', '#ec4899', '#facc15'], motif: 'star', posterUrl: '', bannerUrl: '', description: 'A master spy, a deadly assassin, and a telepathic little girl pretend to be a normal family.', episodes: Array.from({ length: 12 }, (_, i) => ({ num: i + 1, title: `Episode ${i + 1}`, duration: '24m', streamUrl: '', downloadUrl: '' })) },
+      { id: 'chainsaw-man', title: 'Chainsaw Man', hindiTitle: 'चेनसॉ मैन', type: 'Series', season: 'S1', seasonsCount: 1, platform: 'Crunchyroll', year: 2022, rating: '8.5', languages: ['Hindi Dub', 'Tamil', 'Telugu'], genres: ['Action', 'Fantasy'], colors: ['#f97316', '#e11d48', '#facc15'], motif: 'slash', posterUrl: '', bannerUrl: '', description: 'Denji fuses with his devil dog Pochita to become Chainsaw Man and hunt devils for Public Safety.', episodes: Array.from({ length: 12 }, (_, i) => ({ num: i + 1, title: `Episode ${i + 1}`, duration: '24m', streamUrl: '', downloadUrl: '' })) },
+      { id: 'blue-box', title: 'Blue Box', hindiTitle: 'ब्लू बॉक्स', type: 'Series', season: 'S2', seasonsCount: 2, platform: 'Netflix', year: 2026, rating: '8.6', languages: ['Hindi Dub', 'Hindi Sub'], genres: ['Romance', 'Sports'], colors: ['#38bdf8', '#2563eb', '#fb7185'], motif: 'wave', posterUrl: '', bannerUrl: '', description: 'Badminton player Taiki Inomata chases nationals alongside basketball star Chinatsu Kano.', episodes: Array.from({ length: 12 }, (_, i) => ({ num: i + 1, title: `Episode ${i + 1}`, duration: '24m', streamUrl: '', downloadUrl: '' })) },
+      { id: 'one-piece', title: 'One Piece', hindiTitle: 'वन पीस', type: 'Series', season: 'S21', seasonsCount: 21, platform: 'Netflix', year: 2024, rating: '9.0', languages: ['Hindi Dub', 'Tamil', 'Telugu'], genres: ['Action', 'Adventure', 'Comedy'], colors: ['#0ea5e9', '#facc15', '#ef4444'], motif: 'wave', posterUrl: '', bannerUrl: '', description: 'Monkey D. Luffy sets sail with the Straw Hat crew to discover the legendary One Piece treasure.', episodes: Array.from({ length: 12 }, (_, i) => ({ num: i + 1, title: `Episode ${i + 1}`, duration: '24m', streamUrl: '', downloadUrl: '' })) },
+      { id: 'dbz', title: 'Dragon Ball Z', hindiTitle: 'ड्रैगन बॉल ज़ेड', type: 'Series', season: 'S9', seasonsCount: 9, platform: 'JioHotstar', year: 2001, rating: '8.9', languages: ['Hindi Dub', 'Tamil', 'Telugu'], genres: ['Action', 'Adventure', 'Classic'], colors: ['#facc15', '#f97316', '#06b6d4'], motif: 'orb', posterUrl: '', bannerUrl: '', description: 'Goku and the Z Fighters defend Earth against Frieza, Cell, and Majin Buu.', episodes: Array.from({ length: 12 }, (_, i) => ({ num: i + 1, title: `Episode ${i + 1}`, duration: '24m', streamUrl: '', downloadUrl: '' })) },
+      { id: 'death-note', title: 'Death Note', hindiTitle: 'डेथ नोट', type: 'Series', season: 'S1', seasonsCount: 1, platform: 'Netflix', year: 2023, rating: '9.0', languages: ['Hindi Dub', 'Hindi Sub'], genres: ['Action', 'Classic'], colors: ['#e11d48', '#1e293b', '#e2e8f0'], motif: 'dagger', posterUrl: '', bannerUrl: '', description: 'Light Yagami finds a mysterious notebook that kills anyone whose name is written inside.', episodes: Array.from({ length: 12 }, (_, i) => ({ num: i + 1, title: `Episode ${i + 1}`, duration: '23m', streamUrl: '', downloadUrl: '' })) },
+      { id: 'mashle', title: 'Mashle: Magic and Muscles', hindiTitle: 'मैशले: मैजिक एंड मसल्स', type: 'Series', season: 'S2', seasonsCount: 2, platform: 'Crunchyroll', year: 2024, rating: '8.1', languages: ['Hindi Dub', 'Tamil', 'Telugu'], genres: ['Comedy', 'Action', 'Fantasy'], colors: ['#facc15', '#6366f1', '#f97316'], motif: 'star', posterUrl: '', bannerUrl: '', description: 'In a world ruled by magic, Mash Burnedead crushes every opponent with pure physical strength.', episodes: Array.from({ length: 12 }, (_, i) => ({ num: i + 1, title: `Episode ${i + 1}`, duration: '24m', streamUrl: '', downloadUrl: '' })) },
+      { id: 'kaiju-no-8', title: 'Kaiju No. 8', hindiTitle: 'काइजू नंबर 8', type: 'Series', season: 'S1', seasonsCount: 1, platform: 'Crunchyroll', year: 2024, rating: '8.4', languages: ['Hindi Dub', 'Tamil', 'Telugu'], genres: ['Action', 'Adventure'], colors: ['#06b6d4', '#10b981', '#facc15'], motif: 'slash', posterUrl: '', bannerUrl: '', description: 'Kafka Hibino gains the power to transform into a giant kaiju while joining the Defense Force.', episodes: Array.from({ length: 12 }, (_, i) => ({ num: i + 1, title: `Episode ${i + 1}`, duration: '24m', streamUrl: '', downloadUrl: '' })) },
+      { id: 'dandadan', title: 'DAN DA DAN', hindiTitle: 'डान डा डान', type: 'Series', season: 'S1', seasonsCount: 1, platform: 'Crunchyroll', year: 2025, rating: '8.6', languages: ['Hindi Dub', 'Tamil', 'Telugu'], genres: ['Action', 'Comedy', 'Fantasy'], colors: ['#ec4899', '#06b6d4', '#facc15'], motif: 'star', posterUrl: '', bannerUrl: '', description: 'Momo believes in ghosts, Okarun believes in aliens—and both encounter wild supernatural chaos.', episodes: Array.from({ length: 12 }, (_, i) => ({ num: i + 1, title: `Episode ${i + 1}`, duration: '24m', streamUrl: '', downloadUrl: '' })) },
+      { id: 'wind-breaker', title: 'Wind Breaker', hindiTitle: 'विंड ब्रेकर', type: 'Series', season: 'S2', seasonsCount: 2, platform: 'Crunchyroll', year: 2025, rating: '8.1', languages: ['Hindi Dub', 'Tamil', 'Telugu'], genres: ['Action'], colors: ['#10b981', '#0ea5e9', '#1e293b'], motif: 'wave', posterUrl: '', bannerUrl: '', description: 'Haruka Sakura joins Furin High, a school of fierce brawlers who protect their town.', episodes: Array.from({ length: 12 }, (_, i) => ({ num: i + 1, title: `Episode ${i + 1}`, duration: '24m', streamUrl: '', downloadUrl: '' })) },
+      { id: 'bleach-tybw', title: 'Bleach: TYBW', hindiTitle: 'ब्लीच: थाउजेंड ईयर ब्लड वॉर', type: 'Series', season: 'S3', seasonsCount: 3, platform: 'JioHotstar', year: 2025, rating: '9.0', languages: ['Hindi Dub', 'Hindi Sub'], genres: ['Action', 'Fantasy'], colors: ['#f97316', '#dc2626', '#06b6d4'], motif: 'slash', posterUrl: '', bannerUrl: '', description: 'Ichigo Kurosaki battles Yhwach and the Quincy army to defend the Soul Society.', episodes: Array.from({ length: 13 }, (_, i) => ({ num: i + 1, title: `Episode ${i + 1}`, duration: '24m', streamUrl: '', downloadUrl: '' })) },
+      { id: 'kochikame', title: 'Kochikame', hindiTitle: 'कोचिकामे', type: 'Series', season: 'S1', seasonsCount: 8, platform: 'JioHotstar', year: 2005, rating: '8.5', languages: ['Hindi Dub'], genres: ['Comedy', 'Classic'], colors: ['#10b981', '#06b6d4', '#facc15'], motif: 'star', posterUrl: '', bannerUrl: '', description: 'Officer Ryotsu causes nonstop hilarious chaos around the Kameari Park Police Box.', episodes: Array.from({ length: 10 }, (_, i) => ({ num: i + 1, title: `Episode ${i + 1}`, duration: '23m', streamUrl: '', downloadUrl: '' })) },
+      { id: 'ramayana-prince-rama', title: 'Ramayana: The Legend of Prince Rama', hindiTitle: 'रामायण: द लीजेंड ऑफ प्रिंस रामा', type: 'Movie', season: '4K', seasonsCount: 0, platform: 'JioHotstar', year: 1993, rating: '9.2', languages: ['Hindi Dub', 'Tamil', 'Telugu'], genres: ['Action', 'Adventure', 'Classic'], colors: ['#f97316', '#facc15', '#dc2626'], motif: 'torii', posterUrl: '', bannerUrl: '', description: 'The iconic Indo-Japanese animated epic remastered in stunning 4K Hindi Dub.', episodes: [{ num: 1, title: 'Full Movie (4K Hindi)', duration: '2h 15m', streamUrl: '', downloadUrl: '' }] },
+      { id: 'mha', title: 'My Hero Academia', hindiTitle: 'माई हीरो एकेडेमिया', type: 'Series', season: 'S7', seasonsCount: 7, platform: 'Ani-One India', year: 2024, rating: '8.4', languages: ['Hindi Dub', 'Tamil', 'Telugu'], genres: ['Action', 'Adventure'], colors: ['#10b981', '#facc15', '#f97316'], motif: 'slash', posterUrl: '', bannerUrl: '', description: 'Izuku Midoriya inherits One For All to become the world’s greatest hero.', episodes: Array.from({ length: 12 }, (_, i) => ({ num: i + 1, title: `Episode ${i + 1}`, duration: '24m', streamUrl: '', downloadUrl: '' })) },
+      { id: 'blue-lock', title: 'Blue Lock', hindiTitle: 'ब्लू लॉक', type: 'Series', season: 'S2', seasonsCount: 2, platform: 'Ani-One India', year: 2025, rating: '8.3', languages: ['Hindi Dub', 'Tamil', 'Telugu'], genres: ['Sports', 'Action'], colors: ['#0ea5e9', '#1d4ed8', '#38bdf8'], motif: 'spiral', posterUrl: '', bannerUrl: '', description: '300 strikers enter a brutal training facility to forge Japan’s ultimate forward.', episodes: Array.from({ length: 12 }, (_, i) => ({ num: i + 1, title: `Episode ${i + 1}`, duration: '24m', streamUrl: '', downloadUrl: '' })) },
+      { id: 'one-punch-man', title: 'One Punch Man', hindiTitle: 'वन पंच मैन', type: 'Series', season: 'S2', seasonsCount: 2, platform: 'Muse India', year: 2024, rating: '8.7', languages: ['Hindi Dub', 'Hindi Sub'], genres: ['Action', 'Comedy'], colors: ['#facc15', '#ef4444', '#f97316'], motif: 'star', posterUrl: '', bannerUrl: '', description: 'Saitama defeats any opponent with a single punch and just wants a real challenge.', episodes: Array.from({ length: 12 }, (_, i) => ({ num: i + 1, title: `Episode ${i + 1}`, duration: '24m', streamUrl: '', downloadUrl: '' })) },
+      { id: 'tokyo-revengers', title: 'Tokyo Revengers', hindiTitle: 'टोक्यो रिवेंजर्स', type: 'Series', season: 'S3', seasonsCount: 3, platform: 'JioHotstar', year: 2024, rating: '8.0', languages: ['Hindi Dub', 'Hindi Sub'], genres: ['Action'], colors: ['#e11d48', '#facc15', '#1e293b'], motif: 'dagger', posterUrl: '', bannerUrl: '', description: 'Takemichi leaps back 12 years into the past to save Hinata from the Tokyo Manji Gang.', episodes: Array.from({ length: 12 }, (_, i) => ({ num: i + 1, title: `Episode ${i + 1}`, duration: '24m', streamUrl: '', downloadUrl: '' })) },
+      { id: 'black-clover', title: 'Black Clover', hindiTitle: 'ब्लैक क्लोवर', type: 'Series', season: 'S4', seasonsCount: 4, platform: 'Crunchyroll', year: 2024, rating: '8.2', languages: ['Hindi Dub', 'Tamil', 'Telugu'], genres: ['Action', 'Fantasy'], colors: ['#10b981', '#1e293b', '#e11d48'], motif: 'orb', posterUrl: '', bannerUrl: '', description: 'Magicless Asta strives to become the Wizard King with his anti-magic swords.', episodes: Array.from({ length: 12 }, (_, i) => ({ num: i + 1, title: `Episode ${i + 1}`, duration: '24m', streamUrl: '', downloadUrl: '' })) },
+      { id: 'suzume', title: 'Suzume', hindiTitle: 'सुजुमे', type: 'Movie', season: 'Movie', seasonsCount: 0, platform: 'Crunchyroll', year: 2023, rating: '8.3', languages: ['Hindi Dub', 'Tamil', 'Telugu'], genres: ['Fantasy', 'Adventure', 'Romance'], colors: ['#38bdf8', '#facc15', '#ec4899'], motif: 'torii', posterUrl: '', bannerUrl: '', description: 'A 17-year-old girl discovers mysterious doors across Japan that must be closed to stop disasters.', episodes: [{ num: 1, title: 'Full Movie (Hindi Dub)', duration: '2h 02m', streamUrl: '', downloadUrl: '' }] },
+      { id: 'your-name', title: 'Your Name', hindiTitle: 'योर नेम (किमी नो ना वा)', type: 'Movie', season: 'Movie', seasonsCount: 0, platform: 'Netflix', year: 2016, rating: '8.9', languages: ['Hindi Dub', 'Hindi Sub'], genres: ['Romance', 'Fantasy'], colors: ['#38bdf8', '#ec4899', '#facc15'], motif: 'star', posterUrl: '', bannerUrl: '', description: 'Two teenagers mysteriously swap bodies across distance and time.', episodes: [{ num: 1, title: 'Full Movie (Hindi Dub)', duration: '1h 46m', streamUrl: '', downloadUrl: '' }] },
+      { id: 'frieren', title: 'Frieren: Beyond Journey’s End', hindiTitle: 'फ़्रीरेन', type: 'Series', season: 'S1', seasonsCount: 1, platform: 'Muse India', year: 2024, rating: '9.1', languages: ['Hindi Dub', 'Hindi Sub'], genres: ['Fantasy', 'Adventure'], colors: ['#10b981', '#38bdf8', '#e2e8f0'], motif: 'star', posterUrl: '', bannerUrl: '', description: 'After defeating the Demon King, elf mage Frieren embarks on a quiet journey to understand humanity.', episodes: Array.from({ length: 12 }, (_, i) => ({ num: i + 1, title: `Episode ${i + 1}`, duration: '24m', streamUrl: '', downloadUrl: '' })) },
+      { id: 'dr-stone', title: 'Dr. STONE', hindiTitle: 'डॉ. स्टोन', type: 'Series', season: 'S3', seasonsCount: 3, platform: 'Crunchyroll', year: 2024, rating: '8.4', languages: ['Hindi Dub', 'Tamil', 'Telugu'], genres: ['Adventure', 'Comedy'], colors: ['#10b981', '#facc15', '#06b6d4'], motif: 'orb', posterUrl: '', bannerUrl: '', description: 'Genius Senku Ishigami awakens in a petrified world determined to rebuild civilization using science.', episodes: Array.from({ length: 12 }, (_, i) => ({ num: i + 1, title: `Episode ${i + 1}`, duration: '24m', streamUrl: '', downloadUrl: '' })) },
+      { id: 'mob-psycho-100', title: 'Mob Psycho 100', hindiTitle: 'मॉब साइको 100', type: 'Series', season: 'S3', seasonsCount: 3, platform: 'Muse India', year: 2023, rating: '8.8', languages: ['Hindi Dub'], genres: ['Action', 'Comedy'], colors: ['#a855f7', '#06b6d4', '#facc15'], motif: 'spiral', posterUrl: '', bannerUrl: '', description: 'Psychic middle-schooler Mob suppresses his overwhelming emotions while working for con-artist Reigen.', episodes: Array.from({ length: 12 }, (_, i) => ({ num: i + 1, title: `Episode ${i + 1}`, duration: '24m', streamUrl: '', downloadUrl: '' })) },
+      { id: 'sakamoto-days', title: 'Sakamoto Days', hindiTitle: 'साकामोतो डेज़', type: 'Series', season: 'S1', seasonsCount: 1, platform: 'Netflix', year: 2025, rating: '8.3', languages: ['Hindi Dub', 'Tamil', 'Telugu'], genres: ['Action', 'Comedy'], colors: ['#f97316', '#38bdf8', '#10b981'], motif: 'slash', posterUrl: '', bannerUrl: '', description: 'Legendary hitman Taro Sakamoto retires for love—until assassins force him to protect his family store.', episodes: Array.from({ length: 11 }, (_, i) => ({ num: i + 1, title: `Episode ${i + 1}`, duration: '24m', streamUrl: '', downloadUrl: '' })) },
+      { id: 'tower-of-god', title: 'Tower of God', hindiTitle: 'टावर ऑफ गॉड', type: 'Series', season: 'S2', seasonsCount: 2, platform: 'Amazon MX Player', year: 2024, rating: '7.9', languages: ['Hindi Dub'], genres: ['Action', 'Fantasy', 'Adventure'], colors: ['#facc15', '#e11d48', '#1e293b'], motif: 'torii', posterUrl: '', bannerUrl: '', description: 'Bam climbs a mysterious tower full of deadly tests to reunite with Rachel.', episodes: Array.from({ length: 12 }, (_, i) => ({ num: i + 1, title: `Episode ${i + 1}`, duration: '24m', streamUrl: '', downloadUrl: '' })) },
+      { id: 'aoashi', title: 'Aoashi', hindiTitle: 'आओआशी', type: 'Series', season: 'S2', seasonsCount: 2, platform: 'Amazon MX Player', year: 2026, rating: '8.5', languages: ['Hindi Dub', 'Hindi Sub'], genres: ['Sports', 'Action'], colors: ['#facc15', '#0ea5e9', '#1e293b'], motif: 'spiral', posterUrl: '', bannerUrl: '', description: 'Ashito Aoi joins Tokyo Esperion’s youth football academy with extraordinary spatial vision.', episodes: Array.from({ length: 12 }, (_, i) => ({ num: i + 1, title: `Episode ${i + 1}`, duration: '24m', streamUrl: '', downloadUrl: '' })) },
+      { id: 'vinland-saga', title: 'Vinland Saga', hindiTitle: 'विनलैंड सागा', type: 'Series', season: 'S2', seasonsCount: 2, platform: 'Netflix', year: 2024, rating: '8.9', languages: ['Hindi Dub', 'Hindi Sub'], genres: ['Action', 'Adventure'], colors: ['#f97316', '#334155', '#0ea5e9'], motif: 'slash', posterUrl: '', bannerUrl: '', description: 'Young Viking Thorfinn seeks revenge before discovering what it truly means to be a warrior.', episodes: Array.from({ length: 12 }, (_, i) => ({ num: i + 1, title: `Episode ${i + 1}`, duration: '24m', streamUrl: '', downloadUrl: '' })) }
+    ];
+
+    const DEFAULT_DAILY_DROPS = [
+      { id: 'dd1', animeId: 'blue-box', title: 'Blue Box Season 2', audio: 'Hindi Dub', time: '13:45', ep: 11, posterUrl: '' },
+      { id: 'dd2', animeId: 'aoashi', title: 'Aoashi Season 2', audio: 'Hindi Sub', time: '14:50', ep: 12, posterUrl: '' },
+      { id: 'dd3', animeId: 'naruto-shippuden', title: 'Naruto Shippuden S18', audio: 'Hindi Dub', time: '19:00', ep: 18, posterUrl: '' }
+    ];
+
+    const DEFAULT_SCHEDULE = [
+      { id: 's1', animeId: 'blue-box', title: 'Blue Box Season 2', audio: 'Hindi Dub', day: 0, time: '13:45', ep: 11 },
+      { id: 's2', animeId: 'aoashi', title: 'Aoashi Season 2', audio: 'Hindi Sub', day: 0, time: '14:50', ep: 12 },
+      { id: 's3', animeId: 'naruto-shippuden', title: 'Naruto Shippuden S18', audio: 'Hindi Dub', day: 0, time: '19:00', ep: 18 },
+      { id: 's4', animeId: 'solo-leveling', title: 'Solo Leveling S2', audio: 'Hindi Dub', day: 1, time: '22:00', ep: 12 },
+      { id: 's5', animeId: 'dandadan', title: 'DAN DA DAN', audio: 'Hindi Dub', day: 2, time: '21:30', ep: 10 },
+      { id: 's6', animeId: 'jjk', title: 'Jujutsu Kaisen', audio: 'Hindi Dub', day: 3, time: '20:30', ep: 23 },
+      { id: 's7', animeId: 'one-piece', title: 'One Piece', audio: 'Hindi Dub', day: 4, time: '20:00', ep: 1122 },
+      { id: 's8', animeId: 'blue-lock', title: 'Blue Lock S2', audio: 'Hindi Dub', day: 5, time: '21:00', ep: 9 },
+      { id: 's9', animeId: 'wind-breaker', title: 'Wind Breaker S2', audio: 'Hindi Dub', day: 6, time: '20:30', ep: 8 }
+    ];
+
+    // Firebase runtime state
+    let db = null;
+    let auth = null;
+    let cloudConnected = false;
+    let currentUser = null;
+    let cloudAnimeEmpty = false;
+
+    const state = {
+      view: 'home',
+      catalog: [],
+      dailyDrops: [],
+      schedule: [],
+      continueWatching: [],
+      watchlist: [],
+      history: [],
+      watchedEpisodes: {},
+      feedbacks: [],
+      platformFilter: 'All Platforms',
+      heroIndex: 0,
+      scheduleDay: new Date().getDay(),
+      azType: 'ALL',
+      azLang: 'All Languages',
+      azLetter: 'ALL',
+      azLayout: 'grid',
+      activeAnimeId: null,
+      activeEpNum: 1,
+      sdTab: 'seasons',
+      libTab: 'watchlist'
+    };
+
+    // ==================== HELPER: AUTO-CONVERT GOOGLE DRIVE LINKS ====================
+    function normalizeImageUrl(rawUrl) {
+      const url = (rawUrl || '').trim();
+      if (!url) return '';
+      const driveMatch = url.match(/drive\.google\.com\/file\/d\/([a-zA-Z0-9_-]+)/);
+      if (driveMatch) return `https://drive.google.com/thumbnail?id=${driveMatch[1]}&sz=w1000`;
+      const openMatch = url.match(/drive\.google\.com\/open\?id=([a-zA-Z0-9_-]+)/);
+      if (openMatch) return `https://drive.google.com/thumbnail?id=${openMatch[1]}&sz=w1000`;
+      return url;
+    }
+
+    function isConfigValid(cfg) {
+      return cfg && cfg.apiKey && !cfg.apiKey.includes('PASTE_') && cfg.projectId && !cfg.projectId.includes('PASTE_');
+    }
+
+    function isAdminAllowed() {
+      // In Local Mode (no Firebase configured), allow full editing locally
+      if (!cloudConnected) return true;
+      if (!currentUser) return false;
+      const usesPlaceholder = ADMIN_EMAILS.length === 1 && ADMIN_EMAILS[0] === 'your-email@gmail.com';
+      if (usesPlaceholder) return true;
+      return ADMIN_EMAILS.map(e => e.toLowerCase()).includes((currentUser.email || '').toLowerCase());
+    }
+
+    function updateAdminUI() {
+      const allowed = isAdminAllowed();
+      document.querySelectorAll('.admin-only').forEach(el => {
+        el.classList.toggle('hidden', !allowed);
+      });
+
+      const lockBtn = document.getElementById('adminLockBtn');
+      const lockIcon = document.getElementById('adminLockIcon');
+      const lockLabel = document.getElementById('adminLockLabel');
+      const loginView = document.getElementById('adminLoginView');
+      const loggedInView = document.getElementById('adminLoggedInView');
+      const activeEmail = document.getElementById('adminActiveEmail');
+      const seedBanner = document.getElementById('seedCloudBannerBtn');
+
+      if (cloudConnected && currentUser && allowed) {
+        lockBtn.className = 'inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-emerald-500/15 border border-emerald-500/40 text-emerald-400 text-xs font-bold transition-colors';
+        lockIcon.classList.add('text-emerald-400');
+        lockLabel.textContent = 'Admin ✓';
+        loginView.classList.add('hidden');
+        loggedInView.classList.remove('hidden');
+        activeEmail.textContent = currentUser.email;
+        seedBanner.classList.toggle('hidden', !cloudAnimeEmpty);
+      } else {
+        lockBtn.className = 'inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-slateSurface hover:bg-slate-800 border border-slateBorder text-slate-300 text-xs font-semibold transition-colors';
+        lockIcon.classList.remove('text-emerald-400');
+        lockLabel.textContent = 'Admin';
+        loginView.classList.remove('hidden');
+        loggedInView.classList.add('hidden');
+        seedBanner.classList.add('hidden');
+      }
+    }
+
+    function setSyncStatus(mode) {
+      const pill = document.getElementById('syncStatusPill');
+      if (mode === 'cloud') {
+        pill.className = 'inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-[11px] font-semibold text-emerald-400';
+        pill.innerHTML = `<span class="w-2 h-2 rounded-full bg-emerald-400"></span><span>Cloud Sync Live</span>`;
+      } else {
+        pill.className = 'inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slateSurface border border-slateBorder text-[11px] font-semibold text-amber-400';
+        pill.innerHTML = `<span class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span><span>Local Mode — Paste Firebase Config to go live worldwide</span>`;
+      }
+    }
+
+    // ==================== LOCAL STORAGE (PERSONAL & FALLBACK) ====================
+    function loadLocalState() {
+      try {
+        state.catalog = JSON.parse(localStorage.getItem('ra_v6_catalog')) || JSON.parse(JSON.stringify(DEFAULT_ANIME));
+        state.dailyDrops = JSON.parse(localStorage.getItem('ra_v6_drops')) || JSON.parse(JSON.stringify(DEFAULT_DAILY_DROPS));
+        state.schedule = JSON.parse(localStorage.getItem('ra_v6_schedule')) || JSON.parse(JSON.stringify(DEFAULT_SCHEDULE));
+        state.continueWatching = JSON.parse(localStorage.getItem('ra_v6_cw')) || [
+          { animeId: 'jjk', epNum: 4 },
+          { animeId: 'solo-leveling', epNum: 2 },
+          { animeId: 'naruto-shippuden', epNum: 1 }
+        ];
+        state.watchlist = JSON.parse(localStorage.getItem('ra_v6_watchlist')) || ['jjk', 'solo-leveling'];
+        state.history = JSON.parse(localStorage.getItem('ra_v6_history')) || ['jjk', 'solo-leveling', 'naruto-shippuden'];
+        state.watchedEpisodes = JSON.parse(localStorage.getItem('ra_v6_watched')) || {};
+        state.feedbacks = JSON.parse(localStorage.getItem('ra_v6_feedback')) || [
+          { id: 'fb1', name: 'Rohan', type: 'Request Anime', message: 'Please add Gintama Hindi Dub!', date: '20 Dec 2026' }
+        ];
+      } catch (e) {
+        state.catalog = JSON.parse(JSON.stringify(DEFAULT_ANIME));
+        state.dailyDrops = JSON.parse(JSON.stringify(DEFAULT_DAILY_DROPS));
+        state.schedule = JSON.parse(JSON.stringify(DEFAULT_SCHEDULE));
+      }
+    }
+
+    function savePersonalState() {
+      try {
+        localStorage.setItem('ra_v6_cw', JSON.stringify(state.continueWatching));
+        localStorage.setItem('ra_v6_watchlist', JSON.stringify(state.watchlist));
+        localStorage.setItem('ra_v6_history', JSON.stringify(state.history));
+        localStorage.setItem('ra_v6_watched', JSON.stringify(state.watchedEpisodes));
+      } catch (e) {}
+    }
+
+    function saveLocalSharedFallback() {
+      if (cloudConnected) return;
+      try {
+        localStorage.setItem('ra_v6_catalog', JSON.stringify(state.catalog));
+        localStorage.setItem('ra_v6_drops', JSON.stringify(state.dailyDrops));
+        localStorage.setItem('ra_v6_schedule', JSON.stringify(state.schedule));
+        localStorage.setItem('ra_v6_feedback', JSON.stringify(state.feedbacks));
+      } catch (e) {}
+    }
+
+    // ==================== FIREBASE INITIALIZATION & REAL-TIME LISTENERS ====================
+    function initFirebase() {
+      if (!isConfigValid(firebaseConfig)) {
+        cloudConnected = false;
+        setSyncStatus('local');
+        updateAdminUI();
+        return;
+      }
+      try {
+        const app = initializeApp(firebaseConfig);
+        db = getFirestore(app);
+        auth = getAuth(app);
+        cloudConnected = true;
+        setSyncStatus('cloud');
+
+        onAuthStateChanged(auth, (user) => {
+          currentUser = user;
+          updateAdminUI();
+        });
+
+        // 1. Real-time Anime collection
+        onSnapshot(collection(db, 'anime'), (snap) => {
+          if (snap.empty) {
+            cloudAnimeEmpty = true;
+            if (!state.catalog.length) state.catalog = JSON.parse(JSON.stringify(DEFAULT_ANIME));
+          } else {
+            cloudAnimeEmpty = false;
+            state.catalog = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+          }
+          updateAdminUI();
+          refreshActiveView();
+          if (state.activeAnimeId && !document.getElementById('showDetailModal').classList.contains('hidden')) {
+            refreshShowDetail();
+          }
+        }, () => {
+          cloudConnected = false;
+          setSyncStatus('local');
+          updateAdminUI();
+        });
+
+        // 2. Real-time Daily Drops collection
+        onSnapshot(collection(db, 'dailyDrops'), (snap) => {
+          if (!snap.empty) state.dailyDrops = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+          if (state.view === 'home') renderHome();
+        }, () => {});
+
+        // 3. Real-time Schedule collection
+        onSnapshot(collection(db, 'schedule'), (snap) => {
+          if (!snap.empty) state.schedule = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+          if (state.view === 'schedule') renderSchedule();
+        }, () => {});
+
+        // 4. Real-time Feedback collection
+        onSnapshot(collection(db, 'feedback'), (snap) => {
+          state.feedbacks = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+          if (!document.getElementById('feedbackModal').classList.contains('hidden')) renderFeedbackList();
+        }, () => {});
+      } catch (err) {
+        cloudConnected = false;
+        setSyncStatus('local');
+        updateAdminUI();
+      }
+    }
+
+    async function seedStarterLibraryToCloud() {
+      if (!cloudConnected || !db) return showToast('Paste your Firebase config first!');
+      if (!currentUser) return showToast('Please sign in as Admin first.');
+      try {
+        showToast('Uploading starter library to Firestore...');
+        for (const a of DEFAULT_ANIME) {
+          await setDoc(doc(db, 'anime', a.id), a);
+        }
+        for (const d of DEFAULT_DAILY_DROPS) {
+          await setDoc(doc(db, 'dailyDrops', d.id), d);
+        }
+        for (const s of DEFAULT_SCHEDULE) {
+          await setDoc(doc(db, 'schedule', s.id), s);
+        }
+        cloudAnimeEmpty = false;
+        updateAdminUI();
+        showToast('Starter library uploaded worldwide!');
+      } catch (err) {
+        showToast('Upload failed: check Firestore rules.');
+      }
+    }
+
+    // ==================== CUSTOM LAYERED SVG ARTWORK ====================
+    function makeArtSVG(anime, wide = false) {
+      const [c1, c2, c3] = anime.colors || ['#f97316', '#e11d48', '#38bdf8'];
+      const w = wide ? 800 : 300;
+      const h = wide ? 450 : 450;
+      const cx = wide ? 560 : 150;
+      const cy = wide ? 225 : 205;
+      let shape = `<circle cx="${cx}" cy="${cy}" r="${wide ? 120 : 80}" fill="${c1}" opacity="0.45"/><circle cx="${cx}" cy="${cy}" r="${wide ? 160 : 105}" fill="none" stroke="${c3}" stroke-width="2" stroke-dasharray="12 8" opacity="0.7"/>`;
+      if (anime.motif === 'torii') {
+        shape = `<path d="M${cx - 85} ${cy - 45} Q${cx} ${cy - 32} ${cx + 85} ${cy - 45} L${cx + 78} ${cy - 28} Q${cx} ${cy - 18} ${cx - 78} ${cy - 28} Z" fill="#09090b" stroke="${c3}" stroke-width="2.5"/><rect x="${cx - 56}" y="${cy - 28}" width="16" height="125" fill="#09090b" stroke="${c1}" stroke-width="2.5"/><rect x="${cx + 40}" y="${cy - 28}" width="16" height="125" fill="#09090b" stroke="${c1}" stroke-width="2.5"/>`;
+      } else if (anime.motif === 'slash') {
+        shape = `<path d="M${cx - 105} ${cy + 95} L${cx + 12} ${cy - 12} L${cx - 16} ${cy - 34} L${cx + 110} ${cy - 100} L${cx - 6} ${cy + 12} L${cx + 18} ${cy + 36} Z" fill="${c1}" opacity="0.88"/>`;
+      } else if (anime.motif === 'spiral') {
+        shape = `<circle cx="${cx}" cy="${cy}" r="${wide ? 105 : 78}" fill="none" stroke="${c1}" stroke-width="5"/><circle cx="${cx}" cy="${cy}" r="${wide ? 70 : 50}" fill="none" stroke="${c3}" stroke-width="4" stroke-dasharray="16 8"/><circle cx="${cx}" cy="${cy}" r="${wide ? 32 : 24}" fill="${c2}"/>`;
+      } else if (anime.motif === 'dagger') {
+        shape = `<polygon points="${cx},${cy - 115} ${cx + 30},${cy} ${cx},${cy + 115} ${cx - 30},${cy}" fill="${c1}" opacity="0.88"/><polygon points="${cx},${cy - 115} ${cx + 15},${cy} ${cx},${cy + 115}" fill="${c3}" opacity="0.72"/>`;
+      } else if (anime.motif === 'wave') {
+        shape = `<path d="M0 ${cy + 40} Q${cx - 120} ${cy - 60} ${cx} ${cy + 10} T${w} ${cy - 20} L${w} ${h} L0 ${h} Z" fill="${c1}" opacity="0.32"/><path d="M0 ${cy + 85} Q${cx - 90} ${cy - 10} ${cx + 20} ${cy + 55} T${w} ${cy + 25} L${w} ${h} L0 ${h} Z" fill="${c3}" opacity="0.28"/>`;
+      }
+      const gid = `g-${(anime.id || 'p').replace(/[^a-z0-9]/gi, '')}-${wide ? 'w' : 'p'}`;
+      return `<svg viewBox="0 0 ${w} ${h}" class="w-full h-full object-cover" xmlns="http://www.w3.org/2000/svg"><defs><radialGradient id="${gid}" cx="${wide ? '70%' : '50%'}" cy="42%" r="65%"><stop offset="0%" stop-color="${c1}" stop-opacity="0.58"/><stop offset="55%" stop-color="${c2}" stop-opacity="0.24"/><stop offset="100%" stop-color="#09090b" stop-opacity="1"/></radialGradient></defs><rect width="${w}" height="${h}" fill="#0c0f17"/><rect width="${w}" height="${h}" fill="url(#${gid})"/>${shape}<text x="${wide ? 40 : w / 2}" y="${wide ? h - 36 : h - 42}" text-anchor="${wide ? 'start' : 'middle'}" fill="rgba(255,255,255,0.16)" font-family="Russo One, sans-serif" font-size="${wide ? 36 : 22}">${(anime.title || 'ANIME').slice(0, 16).toUpperCase()}</text></svg>`;
+    }
+
+    function getThumbHTML(anime, wide = false) {
+      const raw = wide ? (anime.bannerUrl || anime.posterUrl) : (anime.posterUrl || anime.bannerUrl);
+      const url = normalizeImageUrl(raw);
+      const fallback = makeArtSVG(anime, wide);
+      if (url) {
+        return `<img src="${url}" alt="${anime.title || 'Anime'}" class="w-full h-full object-cover" onerror="this.style.display='none';this.nextElementSibling.style.display='block';" /><div style="display:none;" class="w-full h-full">${fallback}</div>`;
+      }
+      return fallback;
+    }
+
+    // ==================== NAVIGATION ====================
+    function refreshActiveView() {
+      if (state.view === 'home') renderHome();
+      if (state.view === 'schedule') renderSchedule();
+      if (state.view === 'azlist') renderAzList();
+    }
+
+    function switchView(view) {
+      state.view = view;
+      ['home', 'schedule', 'azlist'].forEach(v => document.getElementById(`view-${v}`).classList.toggle('hidden', v !== view));
+      document.querySelectorAll('.nav-link').forEach(btn => {
+        const active = btn.dataset.nav === view;
+        btn.className = `nav-link px-3.5 py-1.5 sm:py-2 rounded-xl transition-all ${active ? 'bg-orange-500/15 text-orange-400 border border-orange-500/30' : 'text-slate-300 hover:text-white hover:bg-white/5 border border-transparent'}`;
+      });
+      refreshActiveView();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function jumpToSearch() {
+      switchView('azlist');
+      setTimeout(() => document.getElementById('azSearchInput').focus(), 200);
+    }
+
+    // ==================== 1. HOME VIEW ====================
+    function getHeroItems() {
+      const flagged = state.catalog.filter(a => a.hero);
+      return flagged.length ? flagged.slice(0, 4) : state.catalog.slice(0, 4);
+    }
+
+    function renderHero() {
+      const items = getHeroItems();
+      if (!items.length) return;
+      state.heroIndex = state.heroIndex % items.length;
+      const a = items[state.heroIndex];
+      const inWL = state.watchlist.includes(a.id);
+      const badges = [
+        { l: 'HIN', c: 'bg-orange-500 text-white' },
+        { l: 'HIN SUB', c: 'bg-sky-500/90 text-slate-950' },
+        { l: 'TAM', c: 'bg-black/60 text-white border border-white/15' },
+        { l: 'TEL', c: 'bg-black/60 text-white border border-white/15' },
+        { l: 'MAL', c: 'bg-black/60 text-white border border-white/15' },
+        { l: 'BEN', c: 'bg-black/60 text-white border border-white/15' }
+      ];
+
+      document.getElementById('heroCarousel').innerHTML = `
+        <div class="hero-fade absolute inset-0">${getThumbHTML(a, true)}</div>
+        <div class="absolute inset-0 bg-gradient-to-r from-obsidian via-obsidian/80 to-transparent"></div>
+        <div class="absolute inset-0 bg-gradient-to-t from-obsidian via-transparent to-black/20"></div>
+        <div class="relative z-10 p-6 sm:p-10 lg:p-12 flex flex-col justify-end min-h-[340px] sm:min-h-[420px] max-w-2xl space-y-4">
+          <div class="flex flex-wrap items-center gap-1.5">
+            ${badges.map(b => `<span class="px-2 py-0.5 rounded-md text-[10px] font-bold tracking-wider ${b.c}">${b.l}</span>`).join('')}
+            <span class="px-2 py-0.5 rounded-md bg-white/10 text-slate-200 text-[10px] font-semibold">${a.platform}</span>
+          </div>
+          <div class="space-y-1">
+            <h1 class="font-display text-3xl sm:text-5xl text-white tracking-wide leading-tight">${a.title}</h1>
+            <p class="font-hindi text-sm sm:text-base text-orange-300 font-semibold">${a.hindiTitle || ''} • ★ ${a.rating} • ${a.year}</p>
+          </div>
+          <p class="text-xs sm:text-sm text-slate-300 leading-relaxed line-clamp-2 sm:line-clamp-3">${a.description}</p>
+          <div class="flex flex-wrap items-center gap-3 pt-1">
+            <button onclick="openShowDetail('${a.id}')" class="px-6 py-2.5 rounded-xl bg-gradient-to-r from-orange-500 to-rose-600 hover:opacity-95 text-white text-xs sm:text-sm font-bold shadow-lg shadow-orange-500/25 transition-all active:scale-95">
+              ▶ Watch / Download
+            </button>
+            <button onclick="toggleWatchlist('${a.id}')" class="px-5 py-2.5 rounded-xl bg-slateSurface/80 hover:bg-slate-800 border border-slateBorder text-white text-xs sm:text-sm font-semibold transition-all">
+              ${inWL ? '✓ In Watchlist' : '+ Add to Watchlist'}
+            </button>
+          </div>
+          <div class="flex items-center gap-2 pt-2">
+            ${items.map((_, idx) => `<button onclick="setHeroIndex(${idx})" aria-label="Slide ${idx + 1}" class="h-1.5 rounded-full transition-all ${idx === state.heroIndex ? 'w-7 bg-orange-500' : 'w-2 bg-white/30 hover:bg-white/60'}"></button>`).join('')}
+          </div>
+        </div>`;
+    }
+
+    function setHeroIndex(idx) { state.heroIndex = idx; renderHero(); }
+
+    function renderHome() {
+      renderHero();
+
+      document.getElementById('cwCount').textContent = state.continueWatching.length;
+      const cwStrip = document.getElementById('continueWatchingStrip');
+      if (!state.continueWatching.length) {
+        cwStrip.innerHTML = `<p class="text-xs text-slate-500 py-2">Open any anime to track your watching progress here.</p>`;
+      } else {
+        cwStrip.innerHTML = state.continueWatching.map(item => {
+          const a = state.catalog.find(x => x.id === item.animeId);
+          if (!a) return '';
+          return `
+            <div class="relative shrink-0 w-56 sm:w-64 rounded-2xl bg-slateSurface border border-slateBorder overflow-hidden hover:border-orange-500/50 transition-all">
+              <button onclick="removeContinueWatching('${a.id}')" class="absolute top-2 right-2 z-10 w-6 h-6 rounded-full bg-black/75 hover:bg-rose-600 text-white text-xs flex items-center justify-center transition-colors">✕</button>
+              <div onclick="openShowDetail('${a.id}', ${item.epNum})" class="cursor-pointer">
+                <div class="relative aspect-video w-full overflow-hidden">
+                  ${getThumbHTML(a, true)}
+                  <span class="absolute bottom-2 left-2 px-2 py-0.5 rounded-md bg-black/80 text-[10px] font-bold text-orange-400">EP ${item.epNum}</span>
+                </div>
+                <div class="p-3">
+                  <p class="text-xs sm:text-sm font-bold text-white truncate">${a.title}</p>
+                  <p class="text-[11px] text-slate-400 truncate">${a.platform}</p>
+                </div>
+              </div>
+            </div>`;
+        }).join('');
+      }
+
+      const dropsList = state.dailyDrops.length ? state.dailyDrops : DEFAULT_DAILY_DROPS;
+      document.getElementById('todaysDropsStrip').innerHTML = dropsList.map(s => {
+        const linked = state.catalog.find(x => x.id === s.animeId);
+        const artObj = linked || { id: s.id, title: s.title, posterUrl: s.posterUrl || '', colors: ['#f97316', '#e11d48', '#38bdf8'], motif: 'wave' };
+        return `
+          <div onclick="${linked ? `openShowDetail('${linked.id}', ${s.ep})` : `switchView('schedule')`}" class="cursor-pointer shrink-0 w-64 rounded-2xl bg-slateSurface border border-slateBorder hover:border-emerald-500/50 p-3 flex items-center gap-3 transition-all">
+            <div class="w-16 h-16 rounded-xl overflow-hidden shrink-0 border border-slateBorder">${getThumbHTML(artObj, false)}</div>
+            <div class="min-w-0 space-y-1">
+              <span class="inline-block px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-400 text-[10px] font-bold">EP ${s.ep} • ${formatTime12h(s.time)}</span>
+              <p class="text-xs font-bold text-white truncate">${s.title}</p>
+              <p class="text-[11px] text-slate-400">${s.audio}</p>
+            </div>
+          </div>`;
+      }).join('');
+
+      document.getElementById('platformPillsRow').innerHTML = PLATFORMS.map(p => {
+        const active = state.platformFilter === p;
+        return `<button onclick="setPlatformFilter('${p}')" class="shrink-0 px-4 py-1.5 rounded-full text-xs font-semibold border transition-all ${active ? 'bg-orange-500 border-orange-500 text-white shadow-md shadow-orange-500/20' : 'bg-slateSurface border-slateBorder text-slate-300 hover:border-orange-500/50 hover:text-white'}">${p}</button>`;
+      }).join('');
+
+      const list = state.catalog.filter(a => state.platformFilter === 'All Platforms' || a.platform === state.platformFilter);
+      document.getElementById('homeGridCount').textContent = list.length;
+      document.getElementById('homeCatalogGrid').innerHTML = list.map(a => renderPosterCard(a)).join('');
+    }
+
+    function setPlatformFilter(p) { state.platformFilter = p; renderHome(); }
+
+    function renderPosterCard(a) {
+      return `
+        <article onclick="openShowDetail('${a.id}')" class="anime-card cursor-pointer rounded-2xl bg-slateSurface border border-slateBorder overflow-hidden flex flex-col">
+          <div class="relative aspect-[2/3] w-full overflow-hidden bg-obsidian">
+            ${getThumbHTML(a, false)}
+            <div class="absolute top-2.5 left-2.5 flex flex-wrap gap-1">
+              <span class="px-2 py-0.5 rounded-md bg-orange-500/95 text-white text-[9px] font-bold uppercase tracking-wider">HIN</span>
+              <span class="px-2 py-0.5 rounded-md bg-black/75 border border-white/10 text-slate-200 text-[9px] font-semibold">${a.platform}</span>
+            </div>
+            <span class="absolute bottom-2.5 right-2.5 px-2 py-0.5 rounded-md bg-black/80 border border-white/10 text-[10px] font-bold text-amber-400">★ ${a.rating}</span>
+          </div>
+          <div class="p-3 space-y-0.5">
+            <h3 class="text-sm font-bold text-white line-clamp-1">${a.title}</h3>
+            <p class="text-[11px] text-slate-400 truncate">${a.type} • ${(a.episodes || []).length} Ep • ${a.year}</p>
+          </div>
+        </article>`;
+    }
+
+    function removeContinueWatching(id) {
+      state.continueWatching = state.continueWatching.filter(i => i.animeId !== id);
+      savePersonalState();
+      renderHome();
+    }
+    function clearContinueWatching() {
+      state.continueWatching = [];
+      savePersonalState();
+      renderHome();
+      showToast('Continue Watching cleared');
+    }
+
+    // ==================== 2. SCHEDULE VIEW ====================
+    function getISTNow() { return new Date(new Date().toLocaleString('en-US', { timeZone: 'Asia/Kolkata' })); }
+    function formatTime12h(time24) {
+      const [hh, mm] = (time24 || '19:00').split(':').map(Number);
+      const suffix = hh >= 12 ? 'PM' : 'AM';
+      return `${hh % 12 || 12}:${String(mm).padStart(2, '0')} ${suffix} IST`;
+    }
+    function computeCountdownText(item, ist) {
+      const [hh, mm] = (item.time || '19:00').split(':').map(Number);
+      const target = new Date(ist);
+      target.setDate(ist.getDate() + ((item.day - ist.getDay() + 7) % 7));
+      target.setHours(hh, mm, 0, 0);
+      if (target <= ist) target.setDate(target.getDate() + 7);
+      const diff = Math.max(0, Math.floor((target - ist) / 1000));
+      const d = Math.floor(diff / 86400), h = Math.floor((diff % 86400) / 3600), m = Math.floor((diff % 3600) / 60), s = diff % 60;
+      return d > 0 ? `Next Episode in ${d}d ${h}h ${m}m ${s}s` : `Next Episode in ${h}h ${m}m ${s}s`;
+    }
+    function updateISTClock() {
+      const ist = getISTNow();
+      const el = document.getElementById('istClockText');
+      if (el) el.textContent = `Current Time (IST): ${ist.toLocaleDateString('en-US', { weekday: 'long' }).toUpperCase()} ${ist.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit', second: '2-digit', hour12: true })}`;
+      if (state.view === 'schedule') {
+        document.querySelectorAll('[data-countdown-id]').forEach(n => {
+          const item = state.schedule.find(s => s.id === n.dataset.countdownId);
+          if (item) n.textContent = computeCountdownText(item, ist);
+        });
+      }
+    }
+    function renderSchedule() {
+      document.getElementById('scheduleDayTabs').innerHTML = DAYS.map((d, i) => {
+        const count = state.schedule.filter(s => s.day === i).length;
+        const active = state.scheduleDay === i;
+        return `
+          <button onclick="state.scheduleDay=${i};renderSchedule()" class="shrink-0 w-20 py-3 rounded-2xl border flex flex-col items-center transition-all ${active ? 'bg-orange-500 border-orange-500 text-white shadow-lg shadow-orange-500/20' : 'bg-slateSurface border-slateBorder text-slate-300 hover:border-orange-500/50'}">
+            <span class="text-xs font-extrabold tracking-wider">${d}</span>
+            <span class="text-xs font-bold mt-1 ${active ? 'text-white' : 'text-orange-400'}">${count}</span>
+          </button>`;
+      }).join('');
+
+      const list = state.schedule.filter(s => s.day === state.scheduleDay);
+      const ist = getISTNow();
+      const grid = document.getElementById('scheduleCardsGrid');
+      if (!list.length) {
+        grid.innerHTML = `<div class="col-span-full text-center py-12 rounded-2xl bg-slateSurface border border-slateBorder text-sm text-slate-400">No releases scheduled for ${DAYS[state.scheduleDay]}.</div>`;
+        return;
+      }
+      grid.innerHTML = list.map(s => {
+        const a = state.catalog.find(x => x.id === s.animeId) || { id: s.id, title: s.title, colors: ['#f97316', '#e11d48', '#38bdf8'], motif: 'wave' };
+        return `
+          <article onclick="${a.episodes ? `openShowDetail('${a.id}', ${s.ep})` : `showToast('${s.title}')`}" class="anime-card cursor-pointer rounded-2xl bg-slateSurface border border-slateBorder overflow-hidden flex flex-col">
+            <div class="relative aspect-video w-full overflow-hidden">
+              ${getThumbHTML(a, true)}
+              <span class="absolute bottom-3 left-3 px-2.5 py-1 rounded-lg bg-black/80 border border-white/15 text-[11px] font-bold text-white">${formatTime12h(s.time)}</span>
+              <span class="absolute top-3 right-3 px-2 py-0.5 rounded-md bg-orange-500 text-white text-[10px] font-bold">${s.audio}</span>
+            </div>
+            <div class="p-4 space-y-2">
+              <div class="flex items-start justify-between gap-2">
+                <h3 class="font-bold text-base text-white leading-snug">${s.title}</h3>
+                <span class="shrink-0 px-2 py-0.5 rounded-md bg-rose-500/15 border border-rose-500/30 text-rose-400 text-xs font-bold">EP ${s.ep}</span>
+              </div>
+              <p data-countdown-id="${s.id}" class="text-xs font-semibold text-orange-400">${computeCountdownText(s, ist)}</p>
+            </div>
+          </article>`;
+      }).join('');
+    }
+
+    // ==================== 3. A-Z LIST VIEW ====================
+    function setAzType(t) { state.azType = t; renderAzList(); }
+    function setAzLang(l) { state.azLang = l; renderAzList(); }
+    function setAzLetter(ch) { state.azLetter = ch; renderAzList(); }
+    function setAzLayout(layout) { state.azLayout = layout; renderAzList(); }
+
+    function renderAzList() {
+      document.querySelectorAll('.az-type-btn').forEach(btn => {
+        const active = btn.dataset.aztype === state.azType;
+        btn.className = `az-type-btn px-4 py-2 rounded-xl text-xs font-bold border transition-all ${active ? 'bg-orange-500 border-orange-500 text-white' : 'bg-obsidian border-slateBorder text-slate-300 hover:border-orange-500/50'}`;
+      });
+      document.getElementById('azGridBtn').className = `p-2 transition-colors ${state.azLayout === 'grid' ? 'bg-orange-500 text-white' : 'text-slate-400 hover:text-white'}`;
+      document.getElementById('azListBtn').className = `p-2 transition-colors ${state.azLayout === 'list' ? 'bg-orange-500 text-white' : 'text-slate-400 hover:text-white'}`;
+
+      document.getElementById('azLangPills').innerHTML = LANGS.map(l => {
+        const active = state.azLang === l;
+        return `<button onclick="setAzLang('${l}')" class="shrink-0 px-3.5 py-1.5 rounded-full text-xs font-semibold border transition-all ${active ? 'bg-rose-600 border-rose-600 text-white' : 'bg-obsidian border-slateBorder text-slate-300 hover:border-rose-500/50'}">${l}</button>`;
+      }).join('');
+
+      document.getElementById('azLetterBar').innerHTML = ['ALL', '#', ...'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('')].map(ch => {
+        const active = state.azLetter === ch;
+        return `<button onclick="setAzLetter('${ch}')" class="shrink-0 min-w-[34px] px-2.5 py-1.5 rounded-lg text-xs font-bold border transition-all ${active ? 'bg-orange-500 border-orange-500 text-white' : 'bg-obsidian border-slateBorder text-slate-300 hover:border-orange-500/50'}">${ch}</button>`;
+      }).join('');
+
+      const q = (document.getElementById('azSearchInput').value || '').trim().toLowerCase();
+      const cat = document.getElementById('azCategorySelect').value;
+      const sort = document.getElementById('azSortSelect').value;
+
+      let list = state.catalog.filter(a => {
+        const mType = state.azType === 'ALL' || a.type === state.azType;
+        const mLang = state.azLang === 'All Languages' || (a.languages || []).includes(state.azLang);
+        const mCat = cat === 'All' || a.platform === cat || (a.genres || []).includes(cat);
+        const mQ = !q || a.title.toLowerCase().includes(q) || (a.hindiTitle || '').toLowerCase().includes(q) || (a.platform || '').toLowerCase().includes(q);
+        const first = a.title.trim().charAt(0).toUpperCase();
+        const mLetter = state.azLetter === 'ALL' || (state.azLetter === '#' ? /[^A-Z]/.test(first) : first === state.azLetter);
+        return mType && mLang && mCat && mQ && mLetter;
+      });
+
+      if (sort === 'az') list.sort((a, b) => a.title.localeCompare(b.title));
+      else if (sort === 'za') list.sort((a, b) => b.title.localeCompare(a.title));
+      else if (sort === 'rating') list.sort((a, b) => parseFloat(b.rating) - parseFloat(a.rating));
+      else if (sort === 'newest') list.sort((a, b) => (b.year || 0) - (a.year || 0));
+
+      document.getElementById('azTitleCount').textContent = `${list.length} Titles`;
+      const container = document.getElementById('azResultsContainer');
+      if (!list.length) {
+        container.innerHTML = `<div class="text-center py-14 rounded-2xl bg-slateSurface border border-slateBorder text-sm text-slate-400">No anime matched your filter.</div>`;
+        return;
+      }
+      if (state.azLayout === 'grid') {
+        container.innerHTML = `<div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4 sm:gap-5">${list.map(a => renderPosterCard(a)).join('')}</div>`;
+      } else {
+        container.innerHTML = `<div class="space-y-3">${list.map(a => `
+          <div onclick="openShowDetail('${a.id}')" class="cursor-pointer p-3.5 rounded-2xl bg-slateSurface border border-slateBorder hover:border-orange-500/50 flex items-center gap-4 transition-all">
+            <div class="w-12 h-16 rounded-xl overflow-hidden shrink-0 border border-slateBorder">${getThumbHTML(a, false)}</div>
+            <div class="flex-1 min-w-0">
+              <h3 class="font-bold text-sm sm:text-base text-white truncate">${a.title}</h3>
+              <p class="text-xs text-slate-400 truncate">${a.platform} • ${a.type} • ${(a.episodes || []).length} Ep • ★ ${a.rating}</p>
+            </div>
+            <span class="px-3.5 py-1.5 rounded-xl bg-orange-500 text-white text-xs font-bold shrink-0">Watch</span>
+          </div>`).join('')}</div>`;
+      }
+    }
+
+    // ==================== 4. SHOW DETAIL MODAL ====================
+    function openShowDetail(id, epNum = null) {
+      const anime = state.catalog.find(a => a.id === id);
+      if (!anime) return;
+      state.activeAnimeId = anime.id;
+      state.activeEpNum = epNum || anime.episodes?.[0]?.num || 1;
+      state.sdTab = 'seasons';
+      state.history = [anime.id, ...state.history.filter(x => x !== anime.id)].slice(0, 30);
+      state.continueWatching = [{ animeId: anime.id, epNum: state.activeEpNum }, ...state.continueWatching.filter(i => i.animeId !== anime.id)].slice(0, 12);
+      savePersonalState();
+      updateBadges();
+      document.getElementById('sdEditLinksPanel').classList.add('hidden');
+      document.getElementById('sdBulkAddPanel').classList.add('hidden');
+      refreshShowDetail();
+      document.getElementById('showDetailModal').classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeShowDetail() {
+      document.getElementById('sdPlayerBox').innerHTML = '';
+      document.getElementById('showDetailModal').classList.add('hidden');
+      document.body.style.overflow = '';
+      if (state.view === 'home') renderHome();
+    }
+
+    function refreshShowDetail() {
+      const a = state.catalog.find(x => x.id === state.activeAnimeId);
+      if (!a) return;
+      const eps = a.episodes && a.episodes.length ? a.episodes : [{ num: 1, title: 'Episode 1', duration: '24m', streamUrl: '', downloadUrl: '' }];
+      const watchedSet = new Set(state.watchedEpisodes[a.id] || []);
+      const ep = eps.find(e => e.num === state.activeEpNum) || eps[0];
+      const total = eps.length;
+      const pct = Math.round((watchedSet.size / total) * 100);
+
+      document.getElementById('sdBannerBg').innerHTML = getThumbHTML(a, true);
+      document.getElementById('sdPosterThumb').innerHTML = getThumbHTML(a, false);
+      document.getElementById('sdPlatformBadge').textContent = a.platform;
+      document.getElementById('sdRatingBadge').textContent = `★ ${a.rating}`;
+      document.getElementById('sdYearBadge').textContent = a.year;
+      document.getElementById('sdTitle').textContent = a.title;
+      document.getElementById('sdHindiTitle').textContent = a.hindiTitle || '';
+
+      const inWL = state.watchlist.includes(a.id);
+      document.getElementById('sdWatchlistBtn').textContent = inWL ? '✓ In Watchlist' : '+ Watchlist';
+
+      document.getElementById('sdDescriptionBlock').innerHTML = `
+        <p>${a.description}</p>
+        <div class="flex flex-wrap gap-2 pt-1">
+          ${(a.languages || ['Hindi Dub']).map(l => `<span class="px-2.5 py-1 rounded-lg bg-orange-500/15 border border-orange-500/30 text-orange-300 text-xs font-semibold">${l}</span>`).join('')}
+          ${(a.genres || []).map(g => `<span class="px-2.5 py-1 rounded-lg bg-slateSurface border border-slateBorder text-slate-300 text-xs font-semibold">${g}</span>`).join('')}
+        </div>`;
+
+      document.getElementById('sdWatchedLabel').textContent = `Watched: ${watchedSet.size} / ${total}`;
+      document.getElementById('sdProgressBar').style.width = `${pct}%`;
+
+      document.querySelector('[data-sdtab="seasons"]').textContent = `SEASONS (${a.seasonsCount || 1})`;
+      document.querySelector('[data-sdtab="related"]').textContent = `RELATED SERIES`;
+      document.querySelector('[data-sdtab="movies"]').textContent = `MOVIES`;
+      document.querySelectorAll('.sd-tab-btn').forEach(btn => {
+        const active = btn.dataset.sdtab === state.sdTab;
+        btn.className = `sd-tab-btn px-4 py-1.5 rounded-xl text-xs font-bold border transition-all ${active ? 'bg-orange-500 border-orange-500 text-white' : 'bg-slateSurface border-slateBorder text-slate-300 hover:border-orange-500/50'}`;
+      });
+      renderSdTabCards(a);
+
+      document.getElementById('sdActiveEpBadge').textContent = a.type === 'Movie' ? 'MOVIE' : `EP ${String(ep.num).padStart(2, '0')}`;
+      document.getElementById('sdActiveEpTitle').textContent = ep.title;
+      document.getElementById('sdActiveDownloadBtn').onclick = () => triggerDownload(ep.downloadUrl);
+      renderMediaPlayer(ep);
+
+      document.getElementById('editStreamUrl').value = ep.streamUrl || '';
+      document.getElementById('editDownloadUrl').value = ep.downloadUrl || '';
+      document.getElementById('editPosterUrl').value = a.posterUrl || '';
+      document.getElementById('editBannerUrl').value = a.bannerUrl || '';
+      updateEditArtworkPreview();
+
+      document.getElementById('sdEpCountLabel').textContent = total;
+      document.getElementById('sdEpisodeList').innerHTML = eps.map(item => {
+        const done = watchedSet.has(item.num);
+        const active = item.num === ep.num;
+        return `
+          <div class="p-3 rounded-xl border flex flex-wrap items-center justify-between gap-2 transition-all ${active ? 'bg-orange-500/10 border-orange-500/60' : 'bg-obsidian border-slateBorder hover:border-slate-600'}">
+            <div onclick="selectShowEpisode(${item.num})" class="cursor-pointer flex items-center gap-3 min-w-0 flex-1">
+              <span class="w-8 h-8 rounded-lg flex items-center justify-center text-xs font-bold shrink-0 ${done ? 'bg-emerald-500 text-slate-950' : 'bg-slateSurface text-orange-400'}">${String(item.num).padStart(2, '0')}</span>
+              <div class="min-w-0">
+                <p class="text-xs sm:text-sm font-semibold text-white truncate">${item.title}</p>
+                <p class="text-[11px] text-slate-400">${item.duration || '24m'} ${item.streamUrl ? '• Stream Ready' : ''}</p>
+              </div>
+            </div>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <button onclick="toggleEpWatched('${a.id}', ${item.num})" class="w-8 h-8 rounded-lg border text-xs font-bold flex items-center justify-center ${done ? 'bg-emerald-500 border-emerald-400 text-slate-950' : 'border-slateBorder text-slate-400 hover:border-emerald-400'}" title="Mark Watched">✓</button>
+              <button onclick="selectShowEpisode(${item.num})" class="px-3 py-1.5 rounded-lg bg-slateSurface hover:bg-orange-500 text-white text-xs font-semibold transition-colors">Watch</button>
+              <button onclick="triggerDownload('${(item.downloadUrl || '').replace(/'/g, "\\'")}')" class="px-3 py-1.5 rounded-lg bg-rose-600 hover:bg-rose-500 text-white text-xs font-semibold transition-colors">Download</button>
+            </div>
+          </div>`;
+      }).join('');
+      updateAdminUI();
+    }
+
+    function updateEditArtworkPreview() {
+      const p = normalizeImageUrl(document.getElementById('editPosterUrl').value);
+      const b = normalizeImageUrl(document.getElementById('editBannerUrl').value);
+      const box = document.getElementById('editArtworkPreviewRow');
+      if (!p && !b) { box.innerHTML = ''; return; }
+      box.innerHTML = `
+        ${p ? `<div class="w-12 h-16 rounded-lg overflow-hidden border border-slateBorder bg-obsidian shrink-0"><img src="${p}" class="w-full h-full object-cover" onerror="this.parentElement.innerHTML='<span class=text-[9px]>ERR</span>'" /></div>` : ''}
+        ${b ? `<div class="w-28 h-16 rounded-lg overflow-hidden border border-slateBorder bg-obsidian shrink-0"><img src="${b}" class="w-full h-full object-cover" onerror="this.parentElement.innerHTML='<span class=text-[9px]>ERR</span>'" /></div>` : ''}
+        <span class="text-[10px] text-slate-400">Live URL preview (auto-converted if Google Drive link)</span>`;
+    }
+
+    function setSdTab(tab) { state.sdTab = tab; refreshShowDetail(); }
+    function renderSdTabCards(a) {
+      const box = document.getElementById('sdTabCards');
+      if (state.sdTab === 'seasons') {
+        const count = Math.max(1, a.seasonsCount || 1);
+        box.innerHTML = Array.from({ length: Math.min(count, 18) }, (_, i) => `
+          <div onclick="showToast('Season ${i + 1} selected')" class="cursor-pointer shrink-0 w-36 rounded-xl bg-slateSurface border border-slateBorder hover:border-orange-500/60 overflow-hidden transition-all">
+            <div class="aspect-video w-full overflow-hidden">${getThumbHTML(a, true)}</div>
+            <div class="py-1.5 text-center text-xs font-bold text-white">Season ${i + 1}</div>
+          </div>`).join('');
+      } else {
+        const items = state.sdTab === 'movies' ? state.catalog.filter(x => x.type === 'Movie') : state.catalog.filter(x => x.id !== a.id).slice(0, 6);
+        box.innerHTML = items.map(r => `
+          <div onclick="openShowDetail('${r.id}')" class="cursor-pointer shrink-0 w-36 rounded-xl bg-slateSurface border border-slateBorder hover:border-orange-500/60 overflow-hidden transition-all">
+            <div class="aspect-video w-full overflow-hidden">${getThumbHTML(r, true)}</div>
+            <div class="p-1.5 text-center text-[11px] font-semibold text-white truncate">${r.title}</div>
+          </div>`).join('');
+      }
+    }
+
+    function renderMediaPlayer(ep) {
+      const box = document.getElementById('sdPlayerBox');
+      const url = (ep.streamUrl || '').trim();
+      if (!url) {
+        box.innerHTML = `
+          <div class="p-6 text-center space-y-3 max-w-md w-full">
+            <p class="font-display text-lg text-white">Stream Episode ${ep.num}</p>
+            <p class="text-xs text-slate-400">No stream URL added yet. ${isAdminAllowed() ? 'Paste any .mp4, .m3u8, YouTube, or embed URL below.' : 'Check back soon!'}</p>
+            ${isAdminAllowed() ? `
+            <div class="flex flex-col sm:flex-row gap-2">
+              <input id="quickPlayInput" type="url" placeholder="https://www.youtube.com/watch?v=... or .mp4" class="flex-1 bg-obsidian border border-slateBorder focus:border-orange-500 rounded-xl px-3 py-2 text-xs text-white outline-none" />
+              <button onclick="applyQuickPlay()" class="px-4 py-2 rounded-xl bg-orange-500 hover:bg-orange-400 text-white text-xs font-bold shrink-0">Play</button>
+            </div>` : ''}
+          </div>`;
+        return;
+      }
+      const yt = url.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/|youtube\.com\/embed\/)([A-Za-z0-9_-]{11})/);
+      if (yt) {
+        box.innerHTML = `<iframe src="https://www.youtube.com/embed/${yt[1]}?rel=0" class="w-full h-full" frameborder="0" allowfullscreen></iframe>`;
+        return;
+      }
+      if (/\.(mp4|webm|ogg|m3u8)(\?.*)?$/i.test(url)) {
+        box.innerHTML = `<video controls playsinline class="w-full h-full bg-black"><source src="${url}" /></video>`;
+        return;
+      }
+      box.innerHTML = `<iframe src="${url}" class="w-full h-full bg-black" frameborder="0" allowfullscreen></iframe>`;
+    }
+
+    async function persistAnimeDoc(anime) {
+      if (cloudConnected && db && isAdminAllowed()) {
+        await setDoc(doc(db, 'anime', anime.id), anime);
+      } else {
+        saveLocalSharedFallback();
+      }
+    }
+
+    async function applyQuickPlay() {
+      const val = (document.getElementById('quickPlayInput')?.value || '').trim();
+      if (!val) return showToast('Enter a video URL first');
+      const a = state.catalog.find(x => x.id === state.activeAnimeId);
+      const ep = a?.episodes.find(e => e.num === state.activeEpNum);
+      if (!ep) return;
+      ep.streamUrl = val;
+      await persistAnimeDoc(a);
+      renderMediaPlayer(ep);
+      showToast('Stream URL saved!');
+    }
+
+    function selectShowEpisode(num) {
+      state.activeEpNum = num;
+      state.continueWatching = [{ animeId: state.activeAnimeId, epNum: num }, ...state.continueWatching.filter(i => i.animeId !== state.activeAnimeId)].slice(0, 12);
+      savePersonalState();
+      refreshShowDetail();
+    }
+    function stepEpisode(dir) {
+      const a = state.catalog.find(x => x.id === state.activeAnimeId);
+      if (!a) return;
+      const idx = a.episodes.findIndex(e => e.num === state.activeEpNum);
+      if (a.episodes[idx + dir]) selectShowEpisode(a.episodes[idx + dir].num);
+    }
+    function jumpToEp1() { selectShowEpisode(1); document.getElementById('episodesSection').scrollIntoView({ behavior: 'smooth' }); }
+    function resetShowProgress() { state.watchedEpisodes[state.activeAnimeId] = []; savePersonalState(); refreshShowDetail(); showToast('Progress reset'); }
+    function toggleEpWatched(id, num) {
+      const arr = state.watchedEpisodes[id] || [];
+      state.watchedEpisodes[id] = arr.includes(num) ? arr.filter(x => x !== num) : [...arr, num];
+      savePersonalState();
+      refreshShowDetail();
+    }
+    function toggleEditLinksPanel() { document.getElementById('sdEditLinksPanel').classList.toggle('hidden'); }
+
+    async function saveEditedLinks() {
+      const a = state.catalog.find(x => x.id === state.activeAnimeId);
+      const ep = a?.episodes.find(e => e.num === state.activeEpNum);
+      if (!a || !ep) return;
+      ep.streamUrl = document.getElementById('editStreamUrl').value.trim();
+      ep.downloadUrl = document.getElementById('editDownloadUrl').value.trim();
+      a.posterUrl = normalizeImageUrl(document.getElementById('editPosterUrl').value.trim());
+      a.bannerUrl = normalizeImageUrl(document.getElementById('editBannerUrl').value.trim());
+      await persistAnimeDoc(a);
+      refreshShowDetail();
+      showToast(cloudConnected ? 'Saved live for everyone!' : 'Links saved locally!');
+    }
+
+    async function deleteActiveAnime() {
+      if (!isAdminAllowed()) return;
+      const a = state.catalog.find(x => x.id === state.activeAnimeId);
+      if (!a) return;
+      if (cloudConnected && db) {
+        await deleteDoc(doc(db, 'anime', a.id));
+      } else {
+        state.catalog = state.catalog.filter(x => x.id !== a.id);
+        saveLocalSharedFallback();
+      }
+      closeShowDetail();
+      refreshActiveView();
+      showToast(`Deleted "${a.title}"`);
+    }
+
+    async function addSingleEpisode() {
+      const a = state.catalog.find(x => x.id === state.activeAnimeId);
+      if (!a) return;
+      const next = a.episodes.length ? Math.max(...a.episodes.map(e => e.num)) + 1 : 1;
+      a.episodes.push({ num: next, title: `Episode ${next}`, duration: '24m', streamUrl: '', downloadUrl: '' });
+      state.activeEpNum = next;
+      await persistAnimeDoc(a);
+      refreshShowDetail();
+      showToast(`Added Episode ${next}`);
+    }
+    function toggleBulkAddPanel() { document.getElementById('sdBulkAddPanel').classList.toggle('hidden'); }
+    async function generateBulkEpisodes() {
+      const a = state.catalog.find(x => x.id === state.activeAnimeId);
+      if (!a) return;
+      const start = Math.max(1, parseInt(document.getElementById('bulkStartInput').value, 10) || 1);
+      const end = Math.max(start, parseInt(document.getElementById('bulkEndInput').value, 10) || start);
+      const existing = new Set(a.episodes.map(e => e.num));
+      let added = 0;
+      for (let i = start; i <= end; i++) {
+        if (!existing.has(i)) { a.episodes.push({ num: i, title: `Episode ${i}`, duration: '24m', streamUrl: '', downloadUrl: '' }); added++; }
+      }
+      a.episodes.sort((x, y) => x.num - y.num);
+      await persistAnimeDoc(a);
+      refreshShowDetail();
+      showToast(`Added ${added} episodes!`);
+    }
+    function triggerDownload(url) {
+      if (!url || !url.trim()) {
+        if (isAdminAllowed()) document.getElementById('sdEditLinksPanel').classList.remove('hidden');
+        return showToast(isAdminAllowed() ? 'Paste a download URL in Edit Links first!' : 'Download link coming soon!');
+      }
+      window.open(url, '_blank', 'noopener,noreferrer');
+    }
+
+    // ==================== 5. ADMIN AUTH MODAL ====================
+    function openAdminAuthModal() {
+      document.getElementById('adminLoginError').classList.add('hidden');
+      document.getElementById('adminAuthHint').textContent = cloudConnected
+        ? 'Sign in with your Firebase Admin email & password to edit and publish live for everyone worldwide.'
+        : 'You are in Local Mode. Paste your Firebase config in index.html to enable Cloud Admin Login.';
+      updateAdminUI();
+      document.getElementById('adminAuthModal').classList.remove('hidden');
+      document.getElementById('adminAuthModal').classList.add('flex');
+    }
+    function closeAdminAuthModal() {
+      document.getElementById('adminAuthModal').classList.add('hidden');
+      document.getElementById('adminAuthModal').classList.remove('flex');
+    }
+    async function handleAdminSignIn(e) {
+      e.preventDefault();
+      const errEl = document.getElementById('adminLoginError');
+      errEl.classList.add('hidden');
+      if (!cloudConnected || !auth) {
+        errEl.textContent = 'Paste your Firebase config at the top of the script first.';
+        errEl.classList.remove('hidden');
+        return;
+      }
+      try {
+        await signInWithEmailAndPassword(
+          auth,
+          document.getElementById('adminEmailInput').value.trim(),
+          document.getElementById('adminPasswordInput').value
+        );
+        closeAdminAuthModal();
+        showToast('Signed in as Admin!');
+      } catch (err) {
+        errEl.textContent = 'Invalid email or password.';
+        errEl.classList.remove('hidden');
+      }
+    }
+    async function handleAdminSignOut() {
+      if (auth) await signOut(auth);
+      closeAdminAuthModal();
+      showToast('Signed out of Admin Mode');
+    }
+
+    // ==================== 6. LIBRARY DRAWER ====================
+    function toggleLibraryDrawer(open, tab = null) {
+      if (tab) state.libTab = tab;
+      document.getElementById('libraryDrawer').classList.toggle('hidden', !open);
+      document.body.style.overflow = open ? 'hidden' : '';
+      if (open) renderLibraryDrawer();
+    }
+    function switchLibraryTab(tab) { state.libTab = tab; renderLibraryDrawer(); }
+    function renderLibraryDrawer() {
+      document.getElementById('libWatchlistCount').textContent = state.watchlist.length;
+      document.getElementById('libHistoryCount').textContent = state.history.length;
+      document.getElementById('libTabWatchlist').className = `py-3.5 flex items-center justify-center gap-2 border-b-2 transition-colors ${state.libTab === 'watchlist' ? 'border-orange-500 text-orange-400' : 'border-transparent text-slate-400 hover:text-white'}`;
+      document.getElementById('libTabHistory').className = `py-3.5 flex items-center justify-center gap-2 border-b-2 transition-colors ${state.libTab === 'history' ? 'border-orange-500 text-orange-400' : 'border-transparent text-slate-400 hover:text-white'}`;
+      const ids = state.libTab === 'watchlist' ? state.watchlist : state.history;
+      const box = document.getElementById('libContentContainer');
+      if (!ids.length) { box.innerHTML = `<div class="text-center py-12 text-xs text-slate-400">Your ${state.libTab} is empty.</div>`; return; }
+      box.innerHTML = ids.map(id => {
+        const a = state.catalog.find(x => x.id === id);
+        if (!a) return '';
+        return `
+          <div class="p-3 rounded-2xl bg-slateSurface border border-slateBorder flex items-center gap-3">
+            <div onclick="toggleLibraryDrawer(false); openShowDetail('${a.id}')" class="cursor-pointer w-12 h-16 rounded-xl overflow-hidden shrink-0 border border-slateBorder">${getThumbHTML(a, false)}</div>
+            <div onclick="toggleLibraryDrawer(false); openShowDetail('${a.id}')" class="cursor-pointer flex-1 min-w-0">
+              <p class="text-sm font-bold text-white truncate">${a.title}</p>
+              <p class="text-[11px] text-slate-400">${a.platform} • ${(a.episodes || []).length} Ep</p>
+            </div>
+            <button onclick="removeFromLibrary('${a.id}')" class="p-1.5 text-slate-400 hover:text-rose-400">✕</button>
+          </div>`;
+      }).join('');
+    }
+    function removeFromLibrary(id) {
+      if (state.libTab === 'watchlist') state.watchlist = state.watchlist.filter(x => x !== id);
+      else state.history = state.history.filter(x => x !== id);
+      savePersonalState(); updateBadges(); renderLibraryDrawer();
+    }
+    function clearCurrentLibraryTab() {
+      if (state.libTab === 'watchlist') state.watchlist = [];
+      else state.history = [];
+      savePersonalState(); updateBadges(); renderLibraryDrawer(); showToast('List cleared');
+    }
+    function toggleWatchlist(id) {
+      if (!id) return;
+      const idx = state.watchlist.indexOf(id);
+      if (idx > -1) { state.watchlist.splice(idx, 1); showToast('Removed from Watchlist'); }
+      else { state.watchlist.unshift(id); showToast('Added to Watchlist'); }
+      savePersonalState(); updateBadges();
+      if (state.view === 'home') renderHero();
+      if (state.activeAnimeId === id && !document.getElementById('showDetailModal').classList.contains('hidden')) refreshShowDetail();
+    }
+    function updateBadges() { document.getElementById('headerLibraryBadge').textContent = state.watchlist.length; }
+
+    // ==================== 7. + ADD ANIME, DAILY DROP, SCHEDULE & FEEDBACK ====================
+    function openAdminModal() { updateAddPreview(); document.getElementById('adminModal').classList.remove('hidden'); document.getElementById('adminModal').classList.add('flex'); }
+    function closeAdminModal() { document.getElementById('adminModal').classList.add('hidden'); document.getElementById('adminModal').classList.remove('flex'); }
+    function updateAddPreview() {
+      const mock = {
+        id: 'preview',
+        title: document.getElementById('addTitle').value.trim() || 'Anime Title',
+        platform: document.getElementById('addPlatform').value,
+        type: document.getElementById('addType').value,
+        rating: document.getElementById('addRating').value.trim() || '8.7',
+        posterUrl: normalizeImageUrl(document.getElementById('addPosterUrl').value.trim()),
+        colors: ['#f97316', '#e11d48', '#38bdf8'],
+        motif: 'star'
+      };
+      const eps = document.getElementById('addEpCount').value || 12;
+      document.getElementById('addLivePreview').innerHTML = `
+        <div class="relative aspect-[2/3] w-full overflow-hidden bg-slateSurface">
+          ${getThumbHTML(mock, false)}
+          <span class="absolute top-2 left-2 px-2 py-0.5 rounded bg-orange-500 text-white text-[9px] font-bold">HIN</span>
+          <span class="absolute bottom-2 right-2 px-2 py-0.5 rounded bg-black/80 text-amber-400 text-[10px] font-bold">★ ${mock.rating}</span>
+        </div>
+        <div class="p-3">
+          <p class="text-sm font-bold text-white truncate">${mock.title}</p>
+          <p class="text-[11px] text-slate-400">${mock.platform} • ${eps} Ep</p>
+        </div>`;
+    }
+    async function handleAddAnime(e) {
+      e.preventDefault();
+      const title = document.getElementById('addTitle').value.trim();
+      const epCount = Math.max(1, parseInt(document.getElementById('addEpCount').value, 10) || 1);
+      const newAnime = {
+        id: title.toLowerCase().replace(/[^a-z0-9]+/g, '-') + '-' + Date.now().toString().slice(-4),
+        title,
+        hindiTitle: document.getElementById('addHindiTitle').value.trim(),
+        type: document.getElementById('addType').value,
+        season: 'S1', seasonsCount: 1,
+        platform: document.getElementById('addPlatform').value,
+        year: Number(document.getElementById('addYear').value) || 2026,
+        rating: document.getElementById('addRating').value.trim() || '8.5',
+        languages: document.getElementById('addLanguages').value.split(',').map(s => s.trim()).filter(Boolean),
+        genres: document.getElementById('addGenres').value.split(',').map(s => s.trim()).filter(Boolean),
+        colors: ['#f97316', '#e11d48', '#38bdf8'], motif: 'star',
+        posterUrl: normalizeImageUrl(document.getElementById('addPosterUrl').value.trim()),
+        bannerUrl: normalizeImageUrl(document.getElementById('addBannerUrl').value.trim()),
+        description: document.getElementById('addDesc').value.trim() || 'Official Hindi-dubbed anime added to RareAnime India.',
+        episodes: Array.from({ length: epCount }, (_, i) => ({ num: i + 1, title: `Episode ${i + 1}`, duration: '24m', streamUrl: '', downloadUrl: '' }))
+      };
+      if (cloudConnected && db) {
+        await setDoc(doc(db, 'anime', newAnime.id), newAnime);
+      } else {
+        state.catalog.unshift(newAnime);
+        saveLocalSharedFallback();
+      }
+      closeAdminModal(); e.target.reset(); refreshActiveView();
+      showToast(cloudConnected ? `Published "${title}" worldwide!` : `Added "${title}" locally!`);
+    }
+
+    function openDailyDropModal() { document.getElementById('dailyDropModal').classList.remove('hidden'); document.getElementById('dailyDropModal').classList.add('flex'); }
+    function closeDailyDropModal() { document.getElementById('dailyDropModal').classList.add('hidden'); document.getElementById('dailyDropModal').classList.remove('flex'); }
+    async function handleAddDailyDrop(e) {
+      e.preventDefault();
+      const drop = {
+        id: 'dd-' + Date.now(),
+        animeId: '',
+        title: document.getElementById('ddTitle').value.trim(),
+        audio: document.getElementById('ddAudio').value.trim() || 'Hindi Dub',
+        time: document.getElementById('ddTime').value,
+        ep: Number(document.getElementById('ddEp').value) || 1,
+        posterUrl: normalizeImageUrl(document.getElementById('ddPosterUrl').value.trim())
+      };
+      if (cloudConnected && db) await setDoc(doc(db, 'dailyDrops', drop.id), drop);
+      else { state.dailyDrops.unshift(drop); saveLocalSharedFallback(); }
+      closeDailyDropModal(); e.target.reset(); refreshActiveView();
+      showToast('Daily drop published!');
+    }
+
+    function openScheduleModal() { document.getElementById('schDay').value = String(state.scheduleDay); document.getElementById('scheduleModal').classList.remove('hidden'); document.getElementById('scheduleModal').classList.add('flex'); }
+    function closeScheduleModal() { document.getElementById('scheduleModal').classList.add('hidden'); document.getElementById('scheduleModal').classList.remove('flex'); }
+    async function handleAddSchedule(e) {
+      e.preventDefault();
+      const item = {
+        id: 'sch-' + Date.now(),
+        animeId: '',
+        title: document.getElementById('schTitle').value.trim(),
+        audio: document.getElementById('schAudio').value.trim() || 'Hindi Dub',
+        day: Number(document.getElementById('schDay').value),
+        time: document.getElementById('schTime').value,
+        ep: Number(document.getElementById('schEp').value) || 1
+      };
+      state.scheduleDay = item.day;
+      if (cloudConnected && db) await setDoc(doc(db, 'schedule', item.id), item);
+      else { state.schedule.unshift(item); saveLocalSharedFallback(); }
+      closeScheduleModal(); e.target.reset(); switchView('schedule');
+      showToast('Added to Schedule!');
+    }
+
+    function openFeedbackModal() { renderFeedbackList(); document.getElementById('feedbackModal').classList.remove('hidden'); document.getElementById('feedbackModal').classList.add('flex'); }
+    function closeFeedbackModal() { document.getElementById('feedbackModal').classList.add('hidden'); document.getElementById('feedbackModal').classList.remove('flex'); }
+    async function handleFeedbackSubmit(e) {
+      e.preventDefault();
+      const fb = {
+        name: document.getElementById('fbName').value.trim(),
+        type: document.getElementById('fbType').value,
+        message: document.getElementById('fbMessage').value.trim(),
+        date: new Date().toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })
+      };
+      if (cloudConnected && db) await addDoc(collection(db, 'feedback'), fb);
+      else { state.feedbacks.unshift({ id: 'fb-' + Date.now(), ...fb }); saveLocalSharedFallback(); }
+      e.target.reset(); renderFeedbackList();
+      showToast('Feedback submitted!');
+    }
+    function renderFeedbackList() {
+      const box = document.getElementById('fbList');
+      if (!state.feedbacks.length) { box.innerHTML = `<p class="text-xs text-slate-400 text-center">No requests yet.</p>`; return; }
+      box.innerHTML = state.feedbacks.map(f => `<div class="p-3 rounded-xl bg-obsidian border border-slateBorder space-y-1"><div class="flex items-center justify-between text-xs"><span class="font-bold text-orange-400">${f.name}</span><span class="px-2 py-0.5 rounded bg-rose-500/15 text-rose-400 text-[10px] font-bold">${f.type}</span></div><p class="text-xs text-slate-200">${f.message}</p><p class="text-[10px] text-slate-500">${f.date}</p></div>`).join('');
+    }
+
+    function openBackupModal() { document.getElementById('backupModal').classList.remove('hidden'); document.getElementById('backupModal').classList.add('flex'); }
+    function closeBackupModal() { document.getElementById('backupModal').classList.add('hidden'); document.getElementById('backupModal').classList.remove('flex'); }
+    function exportBackupJSON() {
+      const data = { catalog: state.catalog, dailyDrops: state.dailyDrops, schedule: state.schedule, continueWatching: state.continueWatching, watchlist: state.watchlist, history: state.history, watchedEpisodes: state.watchedEpisodes, feedbacks: state.feedbacks };
+      const a = document.createElement('a');
+      a.href = 'data:text/json;charset=utf-8,' + encodeURIComponent(JSON.stringify(data, null, 2));
+      a.download = 'rareanime-india-backup.json';
+      a.click();
+      showToast('Backup exported!');
+    }
+    function handleImportJSON(e) {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = ev => {
+        try {
+          const data = JSON.parse(ev.target.result);
+          if (Array.isArray(data.catalog)) state.catalog = data.catalog;
+          if (Array.isArray(data.dailyDrops)) state.dailyDrops = data.dailyDrops;
+          if (Array.isArray(data.schedule)) state.schedule = data.schedule;
+          if (Array.isArray(data.continueWatching)) state.continueWatching = data.continueWatching;
+          if (Array.isArray(data.watchlist)) state.watchlist = data.watchlist;
+          if (Array.isArray(data.history)) state.history = data.history;
+          if (data.watchedEpisodes) state.watchedEpisodes = data.watchedEpisodes;
+          if (Array.isArray(data.feedbacks)) state.feedbacks = data.feedbacks;
+          savePersonalState(); saveLocalSharedFallback(); updateBadges(); refreshActiveView(); closeBackupModal();
+          showToast('Backup restored!');
+        } catch (err) { showToast('Invalid JSON file.'); }
+      };
+      reader.readAsText(file);
+      e.target.value = '';
+    }
+
+    function openRandomAnime() {
+      if (!state.catalog.length) return;
+      openShowDetail(state.catalog[Math.floor(Math.random() * state.catalog.length)].id);
+    }
+
+    let toastTimer;
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      document.getElementById('toastText').textContent = msg;
+      t.classList.remove('translate-y-20', 'opacity-0');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => t.classList.add('translate-y-20', 'opacity-0'), 2600);
+    }
+
+    // Expose functions globally for inline HTML handlers inside type="module"
+    Object.assign(window, {
+      switchView, jumpToSearch, setHeroIndex, setPlatformFilter,
+      removeContinueWatching, clearContinueWatching,
+      setAzType, setAzLang, setAzLetter, setAzLayout, renderAzList,
+      openShowDetail, closeShowDetail, setSdTab, selectShowEpisode, stepEpisode,
+      jumpToEp1, resetShowProgress, toggleEpWatched, toggleEditLinksPanel,
+      updateEditArtworkPreview, saveEditedLinks, deleteActiveAnime,
+      addSingleEpisode, toggleBulkAddPanel, generateBulkEpisodes, applyQuickPlay, triggerDownload,
+      openAdminAuthModal, closeAdminAuthModal, handleAdminSignIn, handleAdminSignOut, seedStarterLibraryToCloud,
+      toggleLibraryDrawer, switchLibraryTab, removeFromLibrary, clearCurrentLibraryTab, toggleWatchlist,
+      openAdminModal, closeAdminModal, updateAddPreview, handleAddAnime,
+      openDailyDropModal, closeDailyDropModal, handleAddDailyDrop,
+      openScheduleModal, closeScheduleModal, handleAddSchedule,
+      openFeedbackModal, closeFeedbackModal, handleFeedbackSubmit,
+      openBackupModal, closeBackupModal, exportBackupJSON, handleImportJSON,
+      openRandomAnime, showToast
+    });
+
+    // ==================== INIT ====================
+    document.addEventListener('DOMContentLoaded', () => {
+      loadLocalState();
+      updateBadges();
+      updateAdminUI();
+      switchView('home');
+      updateISTClock();
+      setInterval(updateISTClock, 1000);
+      setInterval(() => {
+        if (state.view === 'home') {
+          const items = getHeroItems();
+          if (items.length) { state.heroIndex = (state.heroIndex + 1) % items.length; renderHero(); }
+        }
+      }, 6500);
+
+      document.getElementById('azSearchInput').addEventListener('input', () => renderAzList());
+      document.getElementById('globalSearchInput').addEventListener('input', e => {
+        const val = e.target.value;
+        document.getElementById('azSearchInput').value = val;
+        if (state.view !== 'azlist' && val.trim()) switchView('azlist');
+        else renderAzList();
+      });
+
+      document.addEventListener('keydown', e => {
+        if (e.key === 'Escape') {
+          closeShowDetail(); closeAdminModal(); closeAdminAuthModal();
+          closeDailyDropModal(); closeScheduleModal(); closeFeedbackModal();
+          closeBackupModal(); toggleLibraryDrawer(false);
+        }
+      });
+
+      initFirebase();
+    });
+  </script>
+</body>
+</html>
